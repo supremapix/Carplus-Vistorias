@@ -24,6 +24,11 @@ const before = section('avaliacao', 'Antes de marcar: combine a apresentação c
 const booking = section('agendamento', 'Do agendamento à leitura do relatório',
   `<ol class="list-decimal pl-6 space-y-4 text-base md:text-lg"><li><strong>Ao pedir informações:</strong> diga o modelo, o ano, que está avaliando a compra e as dúvidas que quer esclarecer. Não inclua placa, documentos ou dados pessoais no primeiro contato.</li><li><strong>Antes de levar o carro:</strong> confirme o endereço da base do Portão, horário, orçamento, prazo estimado e o que está incluído. Combine a apresentação do veículo com o vendedor.</li><li><strong>Depois de receber o laudo:</strong> confira se o veículo e o escopo correspondem ao pedido. Separe o que foi observado do que não pôde ser verificado; um item não avaliado não equivale a um item sem problema.</li><li><strong>Antes de decidir:</strong> peça explicações sobre os apontamentos e avalie se o relatório responde às suas perguntas ou se ainda falta outra checagem. Não trate o laudo como garantia de ausência de defeitos.</li></ol>`
 );
+const compare = section('anuncio-e-laudo', 'Compare o anúncio do carro com o que consta no laudo',
+  p('Salve a descrição do anúncio e destaque duas ou três afirmações que pesam na sua decisão, como “pintura original” ou “sem passagem por leilão”. Use essas frases para formular perguntas: não trate o texto do anúncio como comprovação.') +
+  `<ul class="list-disc pl-6 space-y-3 ${paragraphClass}"><li><strong>Pintura:</strong> se o laudo apontar repintura, pergunte em qual peça e o que a equipe pode concluir. Repintura, por si só, não explica por que houve o reparo.</li><li><strong>Histórico:</strong> pergunte quais bases foram consultadas e se houve algum limite na consulta. Ausência de registro nas bases usadas não é prova de que nunca houve uma ocorrência.</li><li><strong>O que ficou de fora:</strong> se o anúncio promete bom funcionamento mas o escopo não avaliou a mecânica, peça uma avaliação separada antes de decidir.</li></ul>` +
+  p('Se algo divergir do anúncio, converse com o vendedor sobre o ponto específico e guarde a resposta para comparar com o que foi observado. O objetivo é esclarecer a diferença antes de fechar, não rotular o veículo a partir de um único indício.')
+);
 const faq = section('perguntas', 'Perguntas frequentes sobre a vistoria pré-compra', questions.map(([q, a]) =>
   `<details class="rounded-xl border border-zinc-700 bg-zinc-900 p-5"><summary class="cursor-pointer font-bold text-white text-lg">${q}</summary><p class="mt-4 text-zinc-300 leading-relaxed">${a}</p></details>`).join('\n'));
 
@@ -34,7 +39,7 @@ export function applyCuritibaPrePurchase(html: string) {
   };
   let revised = replaceOne(html, /<p class="text-base md:text-lg text-zinc-300 leading-relaxed">Antes de comprar um carro usado,[\s\S]*?<\/p>/,
     p('Vai comprar um carro usado em Curitiba? Combine a apresentação com o vendedor, confirme o que a equipe vai avaliar na base do Portão e leia os apontamentos do relatório antes de fechar negócio.'));
-  for (const [id, block] of [['avaliacao', before], ['agendamento', booking], ['perguntas', faq]]) {
+  for (const [id, block] of [['avaliacao', before], ['agendamento', booking], ['perguntas', compare + faq]]) {
     revised = replaceOne(revised, new RegExp('<section id="' + id + '"[\\s\\S]*?<\\/section>'), block);
   }
   return revised.replace('Atendimento na base do Portão para vistoria cautelar. Consulte escopo, orçamento e agendamento.',
