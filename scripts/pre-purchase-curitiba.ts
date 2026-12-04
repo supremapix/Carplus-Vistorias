@@ -29,6 +29,10 @@ const compare = section('anuncio-e-laudo', 'Compare o anúncio do carro com o qu
   `<ul class="list-disc pl-6 space-y-3 ${paragraphClass}"><li><strong>Pintura:</strong> se o laudo apontar repintura, pergunte em qual peça e o que a equipe pode concluir. Repintura, por si só, não explica por que houve o reparo.</li><li><strong>Histórico:</strong> pergunte quais bases foram consultadas e se houve algum limite na consulta. Ausência de registro nas bases usadas não é prova de que nunca houve uma ocorrência.</li><li><strong>O que ficou de fora:</strong> se o anúncio promete bom funcionamento mas o escopo não avaliou a mecânica, peça uma avaliação separada antes de decidir.</li></ul>` +
   p('Se algo divergir do anúncio, converse com o vendedor sobre o ponto específico e guarde a resposta para comparar com o que foi observado. O objetivo é esclarecer a diferença antes de fechar, não rotular o veículo a partir de um único indício.')
 );
+const transfer = section('cautelar-e-transferencia', 'Vistoria pré-compra e transferência são etapas diferentes',
+  p('Antes de fechar negócio, a vistoria pré-compra ajuda a decidir se você quer seguir com a compra, dentro do escopo confirmado com a equipe. Ela não substitui a vistoria exigida para transferir a propriedade no Paraná.') +
+  p('Para organizar as duas etapas, pergunte primeiro o que será verificado no laudo pré-compra. Depois, consulte o <a class="'+linkClass+'" href="https://www.detran.pr.gov.br/servicos/Veiculo/Compra-e-venda/Transferir-propriedade-de-veiculo-ERrZE36k">passo a passo de transferência do Detran-PR</a> para conferir o procedimento oficial, os canais e a documentação aplicável ao seu caso.')
+);
 const faq = section('perguntas', 'Perguntas frequentes sobre a vistoria pré-compra', questions.map(([q, a]) =>
   `<details class="rounded-xl border border-zinc-700 bg-zinc-900 p-5"><summary class="cursor-pointer font-bold text-white text-lg">${q}</summary><p class="mt-4 text-zinc-300 leading-relaxed">${a}</p></details>`).join('\n'));
 
@@ -39,7 +43,7 @@ export function applyCuritibaPrePurchase(html: string) {
   };
   let revised = replaceOne(html, /<p class="text-base md:text-lg text-zinc-300 leading-relaxed">Antes de comprar um carro usado,[\s\S]*?<\/p>/,
     p('Vai comprar um carro usado em Curitiba? Combine a apresentação com o vendedor, confirme o que a equipe vai avaliar na base do Portão e leia os apontamentos do relatório antes de fechar negócio.'));
-  for (const [id, block] of [['avaliacao', before], ['agendamento', booking], ['perguntas', compare + faq]]) {
+  for (const [id, block] of [['avaliacao', before], ['agendamento', booking], ['perguntas', compare + transfer + faq]]) {
     revised = replaceOne(revised, new RegExp('<section id="' + id + '"[\\s\\S]*?<\\/section>'), block);
   }
   return revised.replace('Atendimento na base do Portão para vistoria cautelar. Consulte escopo, orçamento e agendamento.',
