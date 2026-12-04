@@ -3,7 +3,7 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { Zap, MapPin, Map, Star } from 'lucide-react';
 import Header from './components/Header';
 import Footer from './components/Footer';
@@ -18,6 +18,64 @@ import LocationPage from './components/LocationPage';
 import PreCompraPage from './components/PreCompraPage';
 import { AppSection } from './types';
 import { SERVICES_HOME, ADVANTAGES_HOME, DETAILED_SERVICES } from './data';
+
+function ExpandableVistoriaPhoto({ src, label, compactLabel }: { src: string; label: string; compactLabel: string }) {
+  const dialogRef = useRef<HTMLDialogElement>(null);
+  const triggerRef = useRef<HTMLButtonElement>(null);
+
+  return (
+    <>
+      <button
+        ref={triggerRef}
+        type="button"
+        aria-haspopup="dialog"
+        aria-label={`Ampliar foto: ${label}`}
+        className="relative block h-full w-full cursor-zoom-in rounded-lg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-500"
+        onClick={() => dialogRef.current?.showModal()}
+      >
+        <img
+          src={src}
+          alt={label}
+          className="h-full w-full rounded-lg object-contain"
+          referrerPolicy="no-referrer"
+        />
+        <span
+          aria-hidden="true"
+          className="pointer-events-none absolute bottom-2 right-2 rounded-md bg-black px-3 py-2 text-xs font-bold text-white"
+        >
+          Ampliar foto
+        </span>
+      </button>
+      <dialog
+        ref={dialogRef}
+        aria-label={compactLabel}
+        onClose={() => triggerRef.current?.focus()}
+        onClick={(event) => {
+          if (event.target === event.currentTarget) event.currentTarget.close();
+        }}
+        className="fixed inset-0 m-auto max-h-[calc(100dvh-1rem)] w-[calc(100%-1rem)] max-w-5xl overflow-auto rounded-xl border border-zinc-700 bg-zinc-950 p-3 text-white shadow-2xl backdrop:bg-black/85 sm:p-5"
+      >
+        <div className="mb-3 flex items-center justify-between gap-2">
+          <p className="text-sm font-semibold sm:text-base">{compactLabel}</p>
+          <button
+            type="button"
+            autoFocus
+            className="min-h-11 shrink-0 rounded-lg bg-white px-3 font-bold text-zinc-950 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-500"
+            onClick={() => dialogRef.current?.close()}
+          >
+            Fechar
+          </button>
+        </div>
+        <img
+          src={src}
+          alt={label}
+          referrerPolicy="no-referrer"
+          className="mx-auto block max-h-[calc(100dvh-7rem)] w-full object-contain"
+        />
+      </dialog>
+    </>
+  );
+}
 
 export default function App() {
   const [activeSection, setActiveSection] = useState<AppSection>('home');
@@ -302,7 +360,7 @@ export default function App() {
                 {/* Badge pulsing */}
                 <div className="inline-flex items-center gap-2 bg-zinc-950/80 backdrop-blur-md border border-primary/40 px-4 py-2 rounded-full text-xs font-bold font-mono tracking-wider text-primary uppercase mb-8 badge-pulsing select-none shadow-[0_4px_20px_rgba(0,0,0,0.5)]">
                   <span className="w-2.5 h-2.5 rounded-full bg-primary animate-ping"></span>
-                  <Zap size={12} className="text-primary fill-primary animate-pulse" /> CONSULTE ESCOPO E AGENDAMENTO
+                  <Zap size={12} className="text-primary fill-primary animate-pulse" /> ATENDIMENTO NO PORTÃO
                 </div>
 
                 {/* Staggered text animated entry headings */}
@@ -312,41 +370,37 @@ export default function App() {
                 </h1>
 
                 {/* Subtitle entry fade */}
-                <h3 className="font-display font-semibold text-sm sm:text-lg md:text-2xl text-white tracking-[0.2em] uppercase mb-8 animate-[word-in_0.6s_0.35s_forwards_both] border-y border-white/10 py-2.5 max-w-xl mx-auto backdrop-blur-[1px]">
-                  Especialistas em Perícia Automotiva
+                <h3 className="font-display font-semibold text-sm sm:text-lg md:text-2xl text-white tracking-wide mb-5 sm:mb-8 animate-[word-in_0.6s_0.35s_forwards_both] border-y border-white/10 py-2.5 max-w-xl mx-auto backdrop-blur-[1px]">
+                  Vai comprar ou vender um carro usado?
                 </h3>
 
-                <p className="max-w-2xl mx-auto text-white font-medium text-center text-sm sm:text-base md:text-lg mb-12 leading-relaxed animate-[word-in_0.6s_0.5s_forwards_both] drop-shadow-[0_2px_4px_rgba(0,0,0,0.8)]">
-                  Tranquilidade, segurança e prevenção do risco na transação de veículos usados, seja na compra, venda, financiamento, seguro ou uso do bem como garantia.
+                <p className="max-w-2xl mx-auto text-white font-medium text-center text-base md:text-lg mb-7 sm:mb-10 leading-relaxed animate-[word-in_0.6s_0.5s_forwards_both] drop-shadow-[0_2px_4px_rgba(0,0,0,0.8)]">
+                  Saiba o que foi avaliado no veículo antes de fechar negócio. A Carplus faz vistoria cautelar com agendamento no bairro Portão, em Curitiba.
                 </p>
 
                 {/* CTA buttons */}
-                <div className="flex flex-col sm:flex-row items-center justify-center gap-6 animate-[word-in_0.6s_0.65s_forwards_both]">
+                <div className="flex flex-col sm:flex-row items-center justify-center gap-3 sm:gap-5 animate-[word-in_0.6s_0.65s_forwards_both]">
                   <div className="flex flex-col items-center w-full sm:w-auto">
                     <a
                       href="https://wa.me/5541988740258?text=Ol%C3%A1!%20Gostaria%20de%20mais%20informa%C3%A7%C3%B5es%20sobre%20a%20vistoria%20cautelar.%20Vi%20no%20site%20(Hero)."
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="premium-btn-green w-full flex items-center justify-center gap-3 font-display font-black text-base uppercase tracking-wider py-4 px-8 rounded-xl"
+                      className="flex min-h-12 w-full items-center justify-center gap-2 rounded-xl bg-emerald-800 px-4 py-3 text-center text-base font-bold text-white hover:bg-emerald-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white sm:px-6"
                     >
                       <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2.5} strokeLinecap="round" strokeLinejoin="round" className="lucide lucide-whatsapp text-[#25D366]"><path d="M22 12c0-5.52-4.48-10-10-10S2 6.48 2 12c0 1.83.49 3.55 1.34 5.03L2 22l5.14-1.31C8.57 21.49 10.24 22 12 22c5.52 0 10-4.48 10-10Z"/></svg>
-                      AGENDAR
+                      Agendar pelo WhatsApp
                     </a>
-                    <span className="text-[10px] text-zinc-300 mt-2.5 uppercase font-mono tracking-widest font-bold block text-center leading-none">
-                      Agendar pelo WhatsApp · Profissional & Premium
-                    </span>
+                    
                   </div>
 
                   <div className="flex flex-col items-center w-full sm:w-auto">
                     <button
                       onClick={() => handleNavigate('servicos')}
-                      className="premium-btn-gold w-full font-display font-bold text-base uppercase tracking-wider py-4 px-8 rounded-xl"
+                      className="min-h-12 w-full rounded-xl border border-zinc-400 bg-zinc-950 px-4 py-3 text-base font-bold text-white hover:bg-zinc-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white sm:px-6"
                     >
-                      SERVIÇOS <i className="fa-solid fa-angle-right ml-2 text-xs text-primary font-bold"></i>
+                      Ver serviços <i aria-hidden="true" className="fa-solid fa-angle-right ml-2 text-xs text-primary font-bold"></i>
                     </button>
-                    <span className="text-[10px] text-zinc-300 mt-2.5 uppercase font-mono tracking-widest font-bold block text-center leading-none">
-                      Nossos Serviços · Profissional & Premium
-                    </span>
+                    
                   </div>
                 </div>
               </div>
@@ -380,11 +434,11 @@ export default function App() {
                     <span className="text-primary block mt-1">Ao comprar um usado</span>
                   </h2>
                   <div className="space-y-4">
-                    <p className="text-zinc-700 text-justify text-base leading-relaxed font-semibold">
-                      A <strong className="text-zinc-950 border-b border-black">vistoria cautelar</strong>, também conhecida como perícia automotiva, ajuda a avaliar as condições estruturais e documentais de um veículo no momento da compra. Ela engloba a análise da estrutura (longarinas e colunas), a investigação dos antecedentes do veículo (histórico de roubo, leilão, processos judiciais), a verificação de reparos na lataria, além da conferência das numerações identificadoras do chassi e do motor.
+                    <p className="text-zinc-700 text-base leading-relaxed font-semibold">
+                      A <strong className="text-zinc-950">vistoria cautelar</strong> reúne informações sobre a estrutura, a pintura, o chassi e o motor, além do histórico que estiver disponível nas bases consultadas. Pergunte à equipe o que está incluído antes de agendar.
                     </p>
-                    <p className="text-zinc-700 text-justify text-base leading-relaxed font-semibold">
-                      A vistoria cautelar é recomendada para aqueles que desejam evitar riscos na aquisição de um carro usado ou para quem pretende verificar os reparos realizados após uma colisão.
+                    <p className="text-zinc-700 text-base leading-relaxed font-semibold">
+                      Use o laudo para entender os apontamentos e pedir esclarecimentos antes de negociar. A vistoria não substitui uma avaliação mecânica.
                     </p>
                   </div>
                   
@@ -401,6 +455,12 @@ export default function App() {
                       <i className="fa-solid fa-magnifying-glass text-white"></i>
                       Análise antes da compra
                     </a>
+                    <a
+                      href="/vistoria-cautelar-curitiba"
+                      className="mt-3 inline-flex min-h-11 items-center rounded-lg border border-zinc-700 px-4 py-2 text-sm font-bold text-zinc-950 underline underline-offset-4 hover:bg-zinc-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-zinc-950 sm:ml-3 sm:mt-0"
+                    >
+                      Guia de vistoria cautelar em Curitiba
+                    </a>
                   </div>
                 </div>
 
@@ -408,11 +468,10 @@ export default function App() {
                 <div className="lg:col-span-5 slide-in-right flex items-center justify-center p-3 select-none">
                   <div className="premium-border-container premium-glow-pulse w-full max-w-[340px] md:max-w-[380px] aspect-square flex items-center justify-center">
                     <div className="premium-border-inner">
-                      <img 
-                        src="https://img.carplusvistorias.com.br/imagem-carplus-site.png" 
-                        alt="Vistoria Realizada pós Hero" 
-                        className="w-full h-full object-contain rounded-lg transition-transform duration-500 hover:scale-[1.03]"
-                        referrerPolicy="no-referrer"
+                      <ExpandableVistoriaPhoto
+                        src="https://img.carplusvistorias.com.br/imagem-carplus-site.png"
+                        label="Veículo na avaliação da Carplus Vistorias"
+                        compactLabel="Vistoria antes da compra"
                       />
                     </div>
                   </div>
@@ -435,11 +494,10 @@ export default function App() {
                 <div className="lg:col-span-5 slide-in-left order-2 lg:order-1 flex items-center justify-center p-3 select-none">
                   <div className="premium-border-container premium-glow-pulse w-full max-w-[340px] md:max-w-[380px] aspect-square flex items-center justify-center">
                     <div className="premium-border-inner">
-                      <img 
-                        src="https://img.carplusvistorias.com.br/inspecao-automotiva-carplus.png" 
-                        alt="Nossos Diferenciais Carplus" 
-                        className="w-full h-full object-contain rounded-lg transition-transform duration-500 hover:scale-[1.03]"
-                        referrerPolicy="no-referrer"
+                      <ExpandableVistoriaPhoto
+                        src="https://img.carplusvistorias.com.br/inspecao-automotiva-carplus.png"
+                        label="Avaliação automotiva da Carplus Vistorias"
+                        compactLabel="Como é feita a avaliação"
                       />
                     </div>
                   </div>
