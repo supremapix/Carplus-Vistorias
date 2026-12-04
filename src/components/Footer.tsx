@@ -1,5 +1,4 @@
 import React, { type MouseEvent } from 'react';
-import { Heart } from 'lucide-react';
 import Logo from './Logo';
 import type { AppSection } from '../types';
 
@@ -9,145 +8,49 @@ export default function Footer({ onNavigate }: { onNavigate?: (section: AppSecti
     event.preventDefault();
     onNavigate(section);
   };
+
+  const action = 'flex min-h-12 items-center justify-center rounded-lg px-4 py-3 text-center text-base font-bold focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white';
+  const item = 'flex min-h-11 items-center rounded-md px-2 py-2 text-base text-white underline-offset-4 hover:bg-zinc-800 hover:underline focus-visible:outline-2 focus-visible:outline-primary';
+
   return (
-      <footer 
-        className="relative border-t border-zinc-800 text-white py-16 px-6 bg-zinc-950 overflow-hidden"
-      >
-        {/* Imagem de fundo responsiva do rodapé com alta visibilidade e brilho */}
-        <div className="absolute inset-0 bg-cover bg-center brightness-110 saturate-[1.1] pointer-events-none select-none footer-responsive-bg"></div>
-        {/* Overlay do background para máxima visibilidade da imagem mantendo legibilidade do texto */}
-        <div className="absolute inset-0 bg-black/45 z-0"></div>
-
-        <div className="max-w-7xl mx-auto relative z-10">
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10 md:gap-14">
-            
-            {/* Col 1 */}
-            <div className="lg:col-span-5 space-y-6">
-              <Logo variant="dark" showText={false} className="logo-glowing" />
-              <p className="text-sm text-justify text-white max-w-sm mt-4 leading-relaxed font-semibold">
-                Especialistas em Vistoria Cautelar e Perícia Automotiva em Curitiba – PR. Consulte escopo, orçamento e prazo para sua avaliação.
-              </p>
-              {/* Trust symbol badge */}
-              <div className="pt-2 flex items-center gap-3 text-primary font-mono text-xs font-bold uppercase tracking-wider select-none">
-                <i className="fa-solid fa-shield-halved text-primary text-sm"></i>
-                Consulte o escopo da avaliação
-              </div>
-            </div>
-
-            {/* Col 2 */}
-            <div className="lg:col-span-2 space-y-4">
-              <h4 className="font-display font-extrabold text-lg text-white uppercase tracking-wider">Serviços</h4>
-              <ul className="space-y-3 text-sm font-semibold">
-                <li>
-                  <a href="/#servicos" onClick={(e) => navigate(e, 'servicos')} className="text-white hover:text-primary transition-colors flex items-center gap-2">
-                    <i className="fa-solid fa-chevron-right text-[10px] text-primary"></i> Vistoria Cautelar
-                  </a>
-                </li>
-                <li>
-                  <a href="/#servicos" onClick={(e) => navigate(e, 'servicos')} className="text-white hover:text-primary transition-colors flex items-center gap-2">
-                    <i className="fa-solid fa-chevron-right text-[10px] text-primary"></i> Perícia Automotiva
-                  </a>
-                </li>
-                <li>
-                  <a href="/#servicos" onClick={(e) => navigate(e, 'servicos')} className="text-white hover:text-primary transition-colors flex items-center gap-2">
-                    <i className="fa-solid fa-chevron-right text-[10px] text-primary"></i> Dúvidas sobre Transferência
-                  </a>
-                </li>
-                <li>
-                  <a href="/#servicos" onClick={(e) => navigate(e, 'servicos')} className="text-white hover:text-primary transition-colors flex items-center gap-2">
-                    <i className="fa-solid fa-chevron-right text-[10px] text-primary"></i> Inspeção Veicular
-                  </a>
-                </li>
-              </ul>
-            </div>
-
-            {/* Col 3 */}
-            <div className="lg:col-span-2 space-y-4">
-              <h4 className="font-display font-extrabold text-lg text-white uppercase tracking-wider">Institucional</h4>
-              <ul className="space-y-3 text-sm font-semibold">
-                <li>
-                  <a href="/" onClick={(e) => navigate(e, 'home')} className="text-white hover:text-primary transition-colors flex items-center gap-2">
-                    <i className="fa-solid fa-chevron-right text-[10px] text-primary"></i> Início / Home
-                  </a>
-                </li>
-                <li>
-                  <a href="/#sobre" onClick={(e) => navigate(e, 'sobre')} className="text-white hover:text-primary transition-colors flex items-center gap-2">
-                    <i className="fa-solid fa-chevron-right text-[10px] text-primary"></i> Quem Somos Nós
-                  </a>
-                </li>
-                <li>
-                  <a href="/mapa-do-site.html" className="text-white hover:text-primary transition-colors flex items-center gap-2 font-bold">
-                    <i className="fa-solid fa-sitemap text-primary text-xs"></i> Mapa do Site
-                  </a>
-                </li>
-                <li>
-                  <a href="/contato.html" className="text-white hover:text-primary transition-colors flex items-center gap-2 font-bold">
-                    <i className="fa-solid fa-envelope text-primary text-xs"></i> Contato e Cadastro
-                  </a>
-                </li>
-              </ul>
-            </div>
-
-            {/* Col 4 */}
-            <div className="lg:col-span-3 space-y-4">
-              <h4 className="font-display font-extrabold text-lg text-white uppercase tracking-wider">Atendimento</h4>
-              <address className="not-italic text-sm text-white space-y-3 font-semibold">
-                <div className="flex items-start gap-2.5">
-                  <i className="fa-solid fa-location-dot text-primary mt-1 text-sm"></i>
-                  <span>Av. Presidente Arthur da Silva Bernardes, 1323<br />Portão – Curitiba/PR</span>
-                </div>
-                <div className="flex items-center gap-2.5">
-                  <i className="fa-solid fa-phone text-primary text-sm"></i>
-                  <a href="tel:+5541988740258" className="text-white hover:text-primary hover:underline transition-colors font-mono font-bold">
-                    (41) 98874-0258
-                  </a>
-                </div>
-                <div className="flex items-center gap-2.5">
-                  <i className="fa-brands fa-whatsapp text-emerald-500 text-sm"></i>
-                  <a href="https://wa.me/5541988740258?text=Ol%C3%A1!%20Gostaria%20de%20mais%20informa%C3%A7%C3%B5es%20sobre%20a%20vistoria%20cautelar.%20Vi%20no%20site%20(Rodap%C3%A9)." target="_blank" rel="noopener noreferrer" className="text-white hover:text-primary hover:underline transition-colors font-mono font-bold">
-                    (41) 98874-0258
-                  </a>
-                </div>
-              </address>
-              <div className="pt-2">
-                <a
-                  href="https://www.google.com/maps/dir/?api=1&destination=Av.+Presidente+Arthur+da+Silva+Bernardes,+1323,+Port%C3%A3o,+Curitiba,+PR"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 text-xs font-mono font-bold bg-zinc-900 border border-zinc-800 hover:border-primary text-white hover:text-primary py-2.5 px-5 rounded-md transition-all uppercase"
-                >
-                  <i className="fa-solid fa-diamond-turn-right text-primary text-sm"></i> Como chegar à sede
-                </a>
-              </div>
-            </div>
-
-          </div>
-
-          {/* Gradiente Flow Line bar divider */}
-          <div className="footer-divider my-10" />
-
-          {/* Copyright section with typing animation entry */}
-          <div className="flex flex-col sm:flex-row items-center justify-between gap-4 text-center text-xs text-white font-mono tracking-wide font-bold">
-            <div>
-              &copy; {new Date().getFullYear()} Carplus Vistorias. Todos os direitos reservados.
-            </div>
-            <div className="flex gap-4">
-              <a href="/mapa-do-site.html" className="text-white hover:text-primary transition-colors font-bold">Mapa do Site</a>
-              <span className="text-zinc-800">|</span>
-              <a href="/contato.html" className="text-white hover:text-primary transition-colors font-bold">Contato WhatsApp</a>
-            </div>
-          </div>
-
-          <div className="mt-6 pt-4 border-t border-zinc-800/50 flex justify-center text-center">
-            <p className="text-white hover:text-primary text-xs flex items-center gap-1.5 select-none font-bold font-mono">
-              Desenvolvido com <Heart size={11} className="text-primary animate-heartbeat fill-primary" /> por
-              <a href="https://supremasite.com.br" target="_blank" rel="noopener noreferrer" className="text-white hover:text-primary transition ml-1 inline-flex items-center gap-1.5 font-bold font-sans">
-                Suprema Sites Express
-                <img src="https://img.supremamidia.com/suprema-img.png" alt="Suprema" className="h-3.5 inline animate-bounce" referrerPolicy="no-referrer" />
-              </a>
+    <footer className="border-t border-zinc-700 bg-zinc-950 px-4 pb-24 pt-10 text-white sm:px-6 md:pb-12">
+      <div className="mx-auto max-w-7xl">
+        <div className="grid gap-8 md:grid-cols-2 lg:grid-cols-3">
+          <div className="space-y-4 text-center md:text-left">
+            <Logo variant="dark" showText={false} className="justify-center md:justify-start" />
+            <p className="mx-auto max-w-sm text-base leading-relaxed text-zinc-200 md:mx-0">
+              Vistoria cautelar e perícia automotiva no bairro Portão, em Curitiba. Confirme o escopo, o preço e o prazo antes de agendar.
             </p>
           </div>
+          <div className="rounded-xl border border-zinc-700 bg-zinc-900 p-4 md:order-last">
+            <h2 className="mb-2 text-xl font-bold">Agendamento e endereço</h2>
+            <address className="mb-4 text-base not-italic leading-relaxed text-zinc-200">
+              Av. Presidente Arthur da Silva Bernardes, 1323<br />Portão · Curitiba/PR
+            </address>
+            <div className="grid gap-2">
+              <a href="https://wa.me/5541988740258?text=Ol%C3%A1!%20Gostaria%20de%20mais%20informa%C3%A7%C3%B5es%20sobre%20a%20vistoria%20cautelar.%20Vi%20no%20site%20(Rodap%C3%A9)." target="_blank" rel="noopener noreferrer"
+                className={`${action} bg-emerald-800 text-white hover:bg-emerald-700`}>Agendar pelo WhatsApp</a>
+              <a href="tel:+5541988740258" className={`${action} border border-zinc-500 hover:bg-zinc-800`}>Ligar: (41) 98874-0258</a>
+              <a href="https://www.google.com/maps/dir/?api=1&destination=Av.+Presidente+Arthur+da+Silva+Bernardes,+1323,+Port%C3%A3o,+Curitiba,+PR" target="_blank" rel="noopener noreferrer" className={`${action} border border-zinc-500 hover:bg-zinc-800`}>Como chegar à sede</a>
+            </div>
+          </div>
+          <nav aria-label="Links do rodapé" className="rounded-xl border border-zinc-700 p-4">
+            <h2 className="mb-2 text-xl font-bold">Encontre no site</h2>
+            <ul>
+              <li><a href="/vistoria-cautelar-curitiba" className={item}>Guia de vistoria cautelar</a></li>
+              <li><a href="/#servicos" onClick={(e) => navigate(e, 'servicos')} className={item}>Serviços de vistoria e perícia</a></li>
+              <li><a href="/#sobre" onClick={(e) => navigate(e, 'sobre')} className={item}>Sobre a Carplus</a></li>
+              <li><a href="/#faq" onClick={(e) => navigate(e, 'faq')} className={item}>Dúvidas frequentes</a></li>
+              <li><a href="/contato.html" className={item}>Página de contato</a></li>
+              <li><a href="/mapa-do-site.html" className={item}>Mapa do site</a></li>
+            </ul>
+          </nav>
         </div>
-      </footer>
+        <div className="mt-8 border-t border-zinc-700 pt-5 text-center text-sm leading-relaxed text-white">
+          <p>&copy; {new Date().getFullYear()} Carplus Vistorias. Todos os direitos reservados.</p>
+          <p className="mt-1">Desenvolvido por <a href="https://supremasite.com.br" target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center font-semibold text-white underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-primary">Suprema Sites Express</a></p>
+        </div>
+      </div>
+    </footer>
   );
 }
