@@ -3,7 +3,7 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { Zap, MapPin, Map, Star } from 'lucide-react';
 import Header from './components/Header';
 import Footer from './components/Footer';
@@ -18,6 +18,64 @@ import LocationPage from './components/LocationPage';
 import PreCompraPage from './components/PreCompraPage';
 import { AppSection } from './types';
 import { SERVICES_HOME, ADVANTAGES_HOME, DETAILED_SERVICES } from './data';
+
+function ExpandableVistoriaPhoto({ src, label, compactLabel }: { src: string; label: string; compactLabel: string }) {
+  const dialogRef = useRef<HTMLDialogElement>(null);
+  const triggerRef = useRef<HTMLButtonElement>(null);
+
+  return (
+    <>
+      <button
+        ref={triggerRef}
+        type="button"
+        aria-haspopup="dialog"
+        aria-label={`Ampliar foto: ${label}`}
+        className="relative block h-full w-full cursor-zoom-in rounded-lg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-500"
+        onClick={() => dialogRef.current?.showModal()}
+      >
+        <img
+          src={src}
+          alt={label}
+          className="h-full w-full rounded-lg object-contain"
+          referrerPolicy="no-referrer"
+        />
+        <span
+          aria-hidden="true"
+          className="pointer-events-none absolute bottom-2 right-2 rounded-md bg-black px-3 py-2 text-xs font-bold text-white"
+        >
+          Ampliar foto
+        </span>
+      </button>
+      <dialog
+        ref={dialogRef}
+        aria-label={compactLabel}
+        onClose={() => triggerRef.current?.focus()}
+        onClick={(event) => {
+          if (event.target === event.currentTarget) event.currentTarget.close();
+        }}
+        className="fixed inset-0 m-auto max-h-[calc(100dvh-1rem)] w-[calc(100%-1rem)] max-w-5xl overflow-auto rounded-xl border border-zinc-700 bg-zinc-950 p-3 text-white shadow-2xl backdrop:bg-black/85 sm:p-5"
+      >
+        <div className="mb-3 flex items-center justify-between gap-2">
+          <p className="text-sm font-semibold sm:text-base">{compactLabel}</p>
+          <button
+            type="button"
+            autoFocus
+            className="min-h-11 shrink-0 rounded-lg bg-white px-3 font-bold text-zinc-950 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-500"
+            onClick={() => dialogRef.current?.close()}
+          >
+            Fechar
+          </button>
+        </div>
+        <img
+          src={src}
+          alt={label}
+          referrerPolicy="no-referrer"
+          className="mx-auto block max-h-[calc(100dvh-7rem)] w-full object-contain"
+        />
+      </dialog>
+    </>
+  );
+}
 
 export default function App() {
   const [activeSection, setActiveSection] = useState<AppSection>('home');
@@ -401,6 +459,12 @@ export default function App() {
                       <i className="fa-solid fa-magnifying-glass text-white"></i>
                       Análise antes da compra
                     </a>
+                    <a
+                      href="/vistoria-cautelar-curitiba"
+                      className="mt-3 inline-flex min-h-11 items-center rounded-lg border border-zinc-700 px-4 py-2 text-sm font-bold text-zinc-950 underline underline-offset-4 hover:bg-zinc-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-zinc-950 sm:ml-3 sm:mt-0"
+                    >
+                      Guia de vistoria cautelar em Curitiba
+                    </a>
                   </div>
                 </div>
 
@@ -408,11 +472,10 @@ export default function App() {
                 <div className="lg:col-span-5 slide-in-right flex items-center justify-center p-3 select-none">
                   <div className="premium-border-container premium-glow-pulse w-full max-w-[340px] md:max-w-[380px] aspect-square flex items-center justify-center">
                     <div className="premium-border-inner">
-                      <img 
-                        src="https://img.carplusvistorias.com.br/imagem-carplus-site.png" 
-                        alt="Vistoria Realizada pós Hero" 
-                        className="w-full h-full object-contain rounded-lg transition-transform duration-500 hover:scale-[1.03]"
-                        referrerPolicy="no-referrer"
+                      <ExpandableVistoriaPhoto
+                        src="https://img.carplusvistorias.com.br/imagem-carplus-site.png"
+                        label="Veículo na avaliação da Carplus Vistorias"
+                        compactLabel="Vistoria antes da compra"
                       />
                     </div>
                   </div>
@@ -435,11 +498,10 @@ export default function App() {
                 <div className="lg:col-span-5 slide-in-left order-2 lg:order-1 flex items-center justify-center p-3 select-none">
                   <div className="premium-border-container premium-glow-pulse w-full max-w-[340px] md:max-w-[380px] aspect-square flex items-center justify-center">
                     <div className="premium-border-inner">
-                      <img 
-                        src="https://img.carplusvistorias.com.br/inspecao-automotiva-carplus.png" 
-                        alt="Nossos Diferenciais Carplus" 
-                        className="w-full h-full object-contain rounded-lg transition-transform duration-500 hover:scale-[1.03]"
-                        referrerPolicy="no-referrer"
+                      <ExpandableVistoriaPhoto
+                        src="https://img.carplusvistorias.com.br/inspecao-automotiva-carplus.png"
+                        label="Avaliação automotiva da Carplus Vistorias"
+                        compactLabel="Como é feita a avaliação"
                       />
                     </div>
                   </div>
