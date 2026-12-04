@@ -34,9 +34,9 @@ export default function Header({ activeSection, onNavigate }: HeaderProps) {
   const navItems: { id: AppSection; label: string }[] = [
     { id: 'home', label: 'Início' },
     { id: 'servicos', label: 'Serviços' },
-    { id: 'sobre', label: 'Sobre Nós' },
-    { id: 'cidades', label: 'Cidades Atendidas' },
-    { id: 'faq', label: 'FAQ / Dúvidas' },
+    { id: 'sobre', label: 'Sobre a Carplus' },
+    { id: 'cidades', label: 'Áreas atendidas' },
+    { id: 'faq', label: 'Dúvidas' },
   ];
 
   const hrefFor = (id: AppSection) => id === 'home' ? '/' : '/#' + id;
@@ -59,11 +59,11 @@ export default function Header({ activeSection, onNavigate }: HeaderProps) {
         } duration-[800ms] ease-[cubic-bezier(0.16,1,0.3,1)]`}
       >
         {(isScrolled || !onNavigate) && <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10 backdrop-blur-md" />}
-        <div className="max-w-7xl mx-auto px-6 flex items-center justify-between">
+        <div className="max-w-7xl mx-auto flex min-w-0 items-center justify-between gap-2 px-3 sm:px-6">
           
           {/* Logo with clean scaling */}
           <a
-            className="cursor-pointer transition-transform duration-300 active:scale-95 flex items-center"
+            className="cursor-pointer transition-transform duration-300 active:scale-95 flex min-w-0 items-center"
             href="/"
             onClick={(event) => handleLinkClick(event, 'home')}
           >
@@ -103,64 +103,38 @@ export default function Header({ activeSection, onNavigate }: HeaderProps) {
             </span>
           </div>
 
-          <details data-carplus-mobile-menu className="group relative lg:hidden">
-            <summary aria-label="Menu" className="relative z-[1001] flex min-h-11 min-w-11 cursor-pointer list-none flex-col items-center justify-center gap-1.5 rounded-md focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary [&::-webkit-details-marker]:hidden">
-              <span aria-hidden="true" className="h-0.5 w-6 rounded-full bg-white group-open:translate-y-2 group-open:rotate-45" />
-              <span aria-hidden="true" className="h-0.5 w-6 rounded-full bg-white group-open:opacity-0" />
-              <span aria-hidden="true" className="h-0.5 w-6 rounded-full bg-white group-open:-translate-y-2 group-open:-rotate-45" />
+          <details data-carplus-mobile-menu className="group relative shrink-0 lg:hidden">
+            <summary className="relative z-[1001] flex min-h-11 cursor-pointer list-none items-center justify-center gap-2 whitespace-nowrap rounded-lg border border-zinc-600 bg-zinc-950 px-3 text-base font-bold text-white group-open:border-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary [&::-webkit-details-marker]:hidden">
+              <span aria-hidden="true" className="text-lg leading-none group-open:hidden">☰</span>
+              <span className="group-open:hidden">Menu</span>
+              <span aria-hidden="true" className="hidden text-xl leading-none group-open:inline">×</span>
+              <span className="hidden group-open:inline">Fechar</span>
             </summary>
-            <div data-carplus-menu-backdrop aria-hidden="true" className="fixed inset-0 bg-black/60 backdrop-blur-sm" />
-            <div className="fixed inset-y-0 right-0 flex w-[80vw] max-w-[320px] flex-col gap-6 overflow-y-auto border-l border-zinc-900 bg-zinc-950 px-6 pb-6 pt-24 shadow-2xl">
-              <div className="border-b border-zinc-900 pb-4">
-                <Logo variant="dark" isHeader={true} className="max-w-full origin-left scale-90" />
-                <span className="block text-xs font-bold uppercase tracking-widest text-primary">Carplus Vistorias</span>
+            <div data-carplus-menu-backdrop aria-hidden="true" className="fixed inset-0 bg-black/65" />
+            <div className="fixed inset-y-0 right-0 w-full max-w-[360px] overflow-y-auto overscroll-contain border-l border-zinc-700 bg-zinc-950 px-4 pb-8 pt-24 text-white shadow-2xl">
+              <p className="mb-4 text-lg font-bold">Carplus Vistorias</p>
+              <div className="mb-5 grid gap-2">
+                <a href="https://wa.me/5541988740258?text=Ol%C3%A1%21%20Gostaria%20de%20agendar%20uma%20vistoria%20cautelar." data-track-location="menu_mobile" data-service="Vistoria Cautelar"
+                  className="flex min-h-12 items-center justify-center rounded-lg bg-emerald-800 px-3 py-2 text-center text-base font-bold text-white hover:bg-emerald-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white">
+                  Agendar pelo WhatsApp
+                </a>
+                <a href="tel:+5541988740258" className="flex min-h-12 items-center justify-center rounded-lg border border-zinc-500 px-3 py-2 text-center text-base font-semibold hover:bg-zinc-800 focus-visible:outline-2 focus-visible:outline-primary">
+                  Ligar: (41) 98874-0258
+                </a>
               </div>
-              <nav aria-label="Menu móvel" className="flex flex-col gap-2">
+              <nav aria-label="Menu móvel" className="grid gap-2">
                 {navItems.map((item) => (
                   <a key={item.id} href={hrefFor(item.id)} onClick={(event) => handleLinkClick(event, item.id)}
-                    className={`flex min-h-11 items-center text-left font-display text-base font-semibold uppercase tracking-widest ${activeSection === item.id ? 'border-l-2 border-primary pl-3 text-primary' : 'text-white hover:text-primary'}`}>
+                    aria-current={activeSection === item.id ? 'page' : undefined}
+                    className={`flex min-h-12 items-center rounded-lg border px-4 py-2 text-base font-semibold focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary ${activeSection === item.id ? 'border-primary text-primary' : 'border-zinc-700 text-white hover:bg-zinc-800'}`}>
                     {item.label}
                   </a>
                 ))}
-                <a href="/mapa-do-site.html" className="flex min-h-11 items-center text-left font-display text-base font-semibold uppercase tracking-widest text-white hover:text-primary">Mapa do Site</a>
+                <a href="/vistoria-cautelar-curitiba" className="flex min-h-12 items-center rounded-lg border border-zinc-700 px-4 py-2 text-base font-semibold hover:bg-zinc-800 focus-visible:outline-2 focus-visible:outline-primary">Guia de vistoria</a>
               </nav>
-              <div className="mt-auto flex flex-col gap-4 border-t border-zinc-900 pt-4">
-          <div className="flex flex-col gap-2 bg-zinc-900/40 p-3 rounded-lg border border-zinc-900 text-left">
-            <span className="text-[9px] text-primary uppercase font-bold tracking-widest block font-mono mb-1">Contato & Endereço</span>
-            
-            <a href="tel:+5541988740258" className="flex items-center gap-2 text-white font-semibold text-xs hover:text-primary transition-colors">
-              <i className="fa-solid fa-phone text-primary text-[10px]"></i>
-              (41) 98874-0258
-            </a>
-            
-            <a href="mailto:laudo@carplusvistorias.com.br" className="flex items-center gap-2 text-white font-semibold text-xs hover:text-primary transition-colors truncate">
-              <i className="fa-solid fa-envelope text-primary text-[10px]"></i>
-              laudo@carplusvistorias.com.br
-            </a>
-            
-            <a 
-              href="https://www.google.com/maps/dir/?api=1&destination=Av.+Presidente+Arthur+da+Silva+Bernardes,+1323,+Port%C3%A3o,+Curitiba,+PR"
-              target="_blank"
-              rel="noopener noreferrer" 
-              className="flex items-start gap-2 text-white text-[10.5px] hover:text-primary transition-colors leading-snug"
-            >
-              <i className="fa-solid fa-location-dot text-primary text-[10px] mt-0.5 flex-shrink-0"></i>
-              <span>Av. Pres. Arthur S. Bernardes, 1323 · Portão</span>
-            </a>
-          </div>
-
-          <div className="flex flex-col items-center gap-1.5 w-full">
-            <a
-              href="/contato.html"
-              className="premium-btn-green w-full flex items-center justify-center gap-2 font-display font-extrabold text-[11px] uppercase tracking-widest py-3 rounded-lg transition-all shadow-lg"
-            >
-              <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2.5} strokeLinecap="round" strokeLinejoin="round" className="lucide lucide-whatsapp text-[#25D366]"><path d="M22 12c0-5.52-4.48-10-10-10S2 6.48 2 12c0 1.83.49 3.55 1.34 5.03L2 22l5.14-1.31C8.57 21.49 10.24 22 12 22c5.52 0 10-4.48 10-10Z"/></svg>
-              CONTATO
-            </a>
-            <span className="text-[7.5px] text-zinc-400 uppercase font-mono tracking-widest font-semibold block text-center leading-none">
-              Fale Conosco · Profissional & Premium
-            </span>
-          </div>
+              <div className="mt-5 border-t border-zinc-700 pt-4 text-base">
+                <p>Av. Presidente Arthur da Silva Bernardes, 1323 · Portão</p>
+                <a href="https://www.google.com/maps/dir/?api=1&destination=Av.+Presidente+Arthur+da+Silva+Bernardes,+1323,+Port%C3%A3o,+Curitiba,+PR" className="inline-flex min-h-11 items-center font-semibold text-primary underline focus-visible:outline-2 focus-visible:outline-primary">Como chegar à Carplus</a>
               </div>
             </div>
           </details>
