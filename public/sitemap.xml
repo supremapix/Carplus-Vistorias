@@ -13,7 +13,7 @@
   </url>
   <url>
     <loc>https://www.carplusvistorias.com.br/</loc>
-    <lastmod>2026-05-29</lastmod>
+    <lastmod>2026-12-09</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
   </url>
@@ -339,7 +339,7 @@
   </url>
   <url>
     <loc>https://www.carplusvistorias.com.br/vistoria-cautelar-portao</loc>
-    <lastmod>2026-11-22</lastmod>
+    <lastmod>2026-12-09</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -770,14 +770,16 @@
 
   <url>
     <loc>https://www.carplusvistorias.com.br/blog/</loc>
-    <lastmod>2026-12-08</lastmod>
+    <lastmod>2026-12-09</lastmod>
   </url>
   <url>
     <loc>https://www.carplusvistorias.com.br/blog/o-que-e-vistoria-cautelar/</loc>
-    <lastmod>2026-12-08</lastmod>
+    <lastmod>2026-12-09</lastmod>
   </url>
   <url>
     <loc>https://www.carplusvistorias.com.br/blog/vistoria-cautelar-x-vistoria-de-transferencia/</loc>
     <lastmod>2026-12-08</lastmod>
   </url>
+  <url><loc>https://www.carplusvistorias.com.br/blog/vistoria-cautelar-no-portao-curitiba/</loc><lastmod>2026-12-09</lastmod></url>
+  <url><loc>https://www.carplusvistorias.com.br/blog/como-ler-o-laudo-cautelar/</loc><lastmod>2026-12-09</lastmod></url>
 </urlset>

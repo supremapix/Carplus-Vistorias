@@ -87,6 +87,7 @@ export default function Header({ activeSection, onNavigate }: HeaderProps) {
                 {item.label}
               </a>
             ))}
+            <a href="/blog/" className="nav-link text-[9px] min-[1100px]:text-[9.5px] xl:text-[10px] uppercase tracking-[0.2em] font-medium font-display transition-all py-1 cursor-pointer transform duration-500 delay-[250ms] text-white hover:text-primary">Blog</a>
           </nav>
 
           {/* Header Action Button (Shaking) */}
@@ -130,6 +131,7 @@ export default function Header({ activeSection, onNavigate }: HeaderProps) {
                     {item.label}
                   </a>
                 ))}
+                <a href="/blog/" className="flex min-h-12 items-center rounded-lg border border-zinc-700 px-4 py-2 text-base font-semibold hover:bg-zinc-800 focus-visible:outline-2 focus-visible:outline-primary">Blog</a>
                 <a href="/vistoria-cautelar-curitiba" className="flex min-h-12 items-center rounded-lg border border-zinc-700 px-4 py-2 text-base font-semibold hover:bg-zinc-800 focus-visible:outline-2 focus-visible:outline-primary">Guia de vistoria</a>
               </nav>
               <div className="mt-5 border-t border-zinc-700 pt-4 text-base">

@@ -41,6 +41,7 @@ export default function Footer({ onNavigate }: { onNavigate?: (section: AppSecti
               <li><a href="/#servicos" onClick={(e) => navigate(e, 'servicos')} className={item}>Serviços de vistoria e perícia</a></li>
               <li><a href="/#sobre" onClick={(e) => navigate(e, 'sobre')} className={item}>Sobre a Carplus</a></li>
               <li><a href="/#faq" onClick={(e) => navigate(e, 'faq')} className={item}>Dúvidas frequentes</a></li>
+              <li><a href="/blog/" className={item}>Blog de vistoria cautelar</a></li>
               <li><a href="/contato.html" className={item}>Página de contato</a></li>
               <li><a href="/mapa-do-site.html" className={item}>Mapa do site</a></li>
             </ul>
@@ -48,7 +49,7 @@ export default function Footer({ onNavigate }: { onNavigate?: (section: AppSecti
         </div>
         <div className="mt-8 border-t border-zinc-700 pt-5 text-center text-sm leading-relaxed text-white">
           <p>&copy; {new Date().getFullYear()} Carplus Vistorias. Todos os direitos reservados.</p>
-          <p className="mt-1">Desenvolvido por <a href="https://supremasite.com.br" target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center font-semibold text-white underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-primary">Suprema Sites Express</a></p>
+          <p className="mt-1">Desenvolvido com ❤️ por <a href="https://supremasite.com.br" target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center font-semibold text-white underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-primary"><img src="https://img.supremamidia.com/suprema-img.png" alt="Suprema Sites Express" width={120} height={34} loading="lazy" style={{ display: 'inline-block', verticalAlign: 'middle' }} /></a></p>
         </div>
       </div>
     </footer>
