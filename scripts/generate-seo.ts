@@ -225,8 +225,8 @@ const locations = [...sitemap.matchAll(/href="\/vistoria-cautelar-([^".]+?)(?:\.
 const generated = new Set<string>();
 for (const match of locations) {
   const slug = match[1];
-  // Keep the separately reviewed Curitiba guide unchanged.
-  if (slug === 'curitiba' || generated.has(slug)) continue;
+  // Keep the separately reviewed Curitiba and Portão (HQ base) guides unchanged.
+  if (slug === 'curitiba' || slug === 'portao' || generated.has(slug)) continue;
   const name = match[2].trim().replace(/^(?:no|na|em|nas|nos) /, '');
   const html = template.replaceAll('[Bairro]', name).replaceAll('[slug]', slug);
   save('vistoria-cautelar-' + slug, applySiteChrome(insertQuadrinhos(html, slug), slug));
@@ -234,6 +234,8 @@ for (const match of locations) {
 }
 // Keep the separately reviewed Curitiba guide and its existing route form intact.
 fs.writeFileSync(path.join(root, 'public', 'vistoria-cautelar-curitiba.html'), applySiteChrome(insertQuadrinhos(read('vistoria-cautelar-curitiba.html'), 'curitiba'), 'curitiba'));
+// Portão is the HQ base: keep its rich reviewed page instead of the bairro template.
+save('vistoria-cautelar-portao', applySiteChrome(insertQuadrinhos(read('vistoria-cautelar-portao.html'), 'portao'), 'portao'));
 const preTemplate = read('_template-pre-compra.html');
 for (const page of PRE_COMPRA_PAGES) {
   let html = preTemplate;
