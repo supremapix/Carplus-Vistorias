@@ -1,4 +1,26 @@
 {
   "cleanUrls": true,
-  "trailingSlash": false
+  "trailingSlash": false,
+  "rewrites": [
+    {
+      "source": "/favicon.ico",
+      "destination": "https://img.carplusvistorias.com.br/favicon-carplus.png"
+    },
+    {
+      "source": "/favicon-96x96.png",
+      "destination": "https://img.carplusvistorias.com.br/favicon-carplus.png"
+    },
+    {
+      "source": "/apple-touch-icon.png",
+      "destination": "https://img.carplusvistorias.com.br/favicon-carplus.png"
+    },
+    {
+      "source": "/web-app-manifest-192x192.png",
+      "destination": "https://img.carplusvistorias.com.br/favicon-carplus.png"
+    },
+    {
+      "source": "/web-app-manifest-512x512.png",
+      "destination": "https://img.carplusvistorias.com.br/favicon-carplus.png"
+    }
+  ]
 }
