@@ -1,6 +1,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 const root=path.resolve('public');
+const brandMark='<span class="cv-static-brand"><img src="/favicon.svg" alt="" width="42" height="42" decoding="async"><span>Car<strong>plus</strong><small>VISTORIAS</small></span></span>';
 const route='blog/checklist-compra-carro-usado-curitiba/index.html';
 const canonical='https://www.carplusvistorias.com.br/blog/checklist-compra-carro-usado-curitiba';
 const ids=['antes-de-ver-o-carro','documento-e-identificacao','estrutura-e-pintura','funcionamento-e-test-drive','depois-do-laudo'];
@@ -46,7 +47,8 @@ export function refineLayout(root) {
    const html=fs.readFileSync(f,'utf8');
    if(!/<\/head>/i.test(html)||!/<main\b/i.test(html)||!/site-chrome\.css/.test(html)||/name=["']robots["'][^>]*noindex/i.test(html))continue;
    let next=path.relative(root,f).split(path.sep).join('/')===route?prepareChecklist(html):html;
-   if(!next.includes('/carplus-layout.css'))next=next.replace(/<\/head>/i,'<link rel="stylesheet" href="/carplus-layout.css?v=20261215b"></head>');
+   next = next.replace(/<img\b[^>]*src=["']https:\/\/img\.carplusvistorias\.com\.br\/carplus-vistorias-portao-logo\.png["'][^>]*>/gi,()=>brandMark);
+   if(!next.includes('/carplus-layout.css'))next=next.replace(/<\/head>/i,'<link rel="stylesheet" href="/carplus-layout.css?v=20261215c"></head>');
    if(next!==html){fs.writeFileSync(f,next);n++;}
   }
  }

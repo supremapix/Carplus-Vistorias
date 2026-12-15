@@ -13,6 +13,7 @@ interface LogoProps {
 }
 
 export default function Logo({ variant = 'dark', className = '', showText = true, isHeader = false }: LogoProps) {
+  const [logoFailed, setLogoFailed] = React.useState(false);
   const isLightBg = variant === 'light';
   
   const textColor = isLightBg ? 'text-zinc-900' : 'text-white';
@@ -27,23 +28,20 @@ export default function Logo({ variant = 'dark', className = '', showText = true
       {/* Precision Logo Image from original Carplus design */}
       <div className="relative flex-shrink-0">
         <img 
-          src={logoUrl} 
-          alt="Carplus Vistorias" 
+          src={logoFailed ? '/favicon.svg' : logoUrl} 
+          alt={logoFailed ? "" : "Carplus Vistorias"} 
           className={
             isHeader 
               ? "h-12 xs:h-14 sm:h-16 md:h-18 lg:h-20 max-h-[80px] w-auto object-contain transition-all duration-300"
               : "h-14 w-auto object-contain"
           }
           referrerPolicy="no-referrer"
-          onError={(e) => {
-            // Keep a clean fallback if third-party network has issues
-            console.warn("Logo fallback triggered");
-          }}
+          onError={() => setLogoFailed(true)}
         />
       </div>
       
       {/* Logo Typography Group - completely hidden in Header to use only the premium rectangular logo */}
-      {showText && !isHeader && (
+      {((showText && !isHeader) || logoFailed) && (
         <div className="flex flex-col leading-none">
           <div className="flex items-baseline font-sans text-2xl tracking-tight font-extrabold uppercase">
             <span className={textColor}>Car</span>

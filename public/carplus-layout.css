@@ -84,3 +84,7 @@ main [id]{scroll-margin-top:7rem}
  [data-carplus-checklist] #main-header>div:nth-child(2)>div:has(.premium-btn-green){display:block}
  [data-carplus-checklist] #main-header>div:nth-child(2)>div:has(.premium-btn-green)>span{display:none}
 }
+.cv-static-brand{display:inline-flex;align-items:center;gap:7px;color:#fff;text-decoration:none;line-height:1;font:800 1.25rem/1 Poppins,system-ui,sans-serif;white-space:nowrap}
+.cv-static-brand strong{color:#fac26d}
+.cv-static-brand small{display:block;margin-top:4px;letter-spacing:.19em;font:700 .57rem/1 system-ui,sans-serif;letter-spacing:.17em}
+#main-header .cv-static-brand img,footer .cv-static-brand img,[data-carplus-checklist] #main-header .cv-static-brand img{display:block;width:42px;height:42px;object-fit:contain;flex:0 0 42px}
