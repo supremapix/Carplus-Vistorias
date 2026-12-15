@@ -3,7 +3,7 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-import React, { useState, useEffect, useRef } from 'react';
+import React, { useState, useEffect } from 'react';
 import { Zap, MapPin, Map, Star } from 'lucide-react';
 import Header from './components/Header';
 import Footer from './components/Footer';
@@ -19,80 +19,11 @@ import PreCompraPage from './components/PreCompraPage';
 import { AppSection } from './types';
 import { SERVICES_HOME, ADVANTAGES_HOME, DETAILED_SERVICES } from './data';
 
-function ExpandableVistoriaPhoto({ src, label, compactLabel }: { src: string; label: string; compactLabel: string }) {
-  const dialogRef = useRef<HTMLDialogElement>(null);
-  const triggerRef = useRef<HTMLButtonElement>(null);
-
-  return (
-    <>
-      <button
-        ref={triggerRef}
-        type="button"
-        aria-haspopup="dialog"
-        aria-label={`Ampliar foto: ${label}`}
-        className="relative block h-full w-full cursor-zoom-in rounded-lg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-500"
-        onClick={() => dialogRef.current?.showModal()}
-      >
-        <img
-          src={src}
-          alt={label}
-          className="h-full w-full rounded-lg object-contain"
-          referrerPolicy="no-referrer"
-        />
-        <span
-          aria-hidden="true"
-          className="pointer-events-none absolute bottom-2 right-2 rounded-md bg-black px-3 py-2 text-xs font-bold text-white"
-        >
-          Ampliar foto
-        </span>
-      </button>
-      <dialog
-        ref={dialogRef}
-        aria-label={compactLabel}
-        onClose={() => triggerRef.current?.focus()}
-        onClick={(event) => {
-          if (event.target === event.currentTarget) event.currentTarget.close();
-        }}
-        className="fixed inset-0 m-auto max-h-[calc(100dvh-1rem)] w-[calc(100%-1rem)] max-w-5xl overflow-auto rounded-xl border border-zinc-700 bg-zinc-950 p-3 text-white shadow-2xl backdrop:bg-black/85 sm:p-5"
-      >
-        <div className="mb-3 flex items-center justify-between gap-2">
-          <p className="text-sm font-semibold sm:text-base">{compactLabel}</p>
-          <button
-            type="button"
-            autoFocus
-            className="min-h-11 shrink-0 rounded-lg bg-white px-3 font-bold text-zinc-950 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-500"
-            onClick={() => dialogRef.current?.close()}
-          >
-            Fechar
-          </button>
-        </div>
-        <img
-          src={src}
-          alt={label}
-          referrerPolicy="no-referrer"
-          className="mx-auto block max-h-[calc(100dvh-7rem)] w-full object-contain"
-        />
-      </dialog>
-    </>
-  );
-}
-
 export default function App() {
   const [activeSection, setActiveSection] = useState<AppSection>('home');
   const [activeLocation, setActiveLocation] = useState<string | null>(null);
   const [activePreCompraSlug, setActivePreCompraSlug] = useState<string | null>(null);
   const [isTransitioning, setIsTransitioning] = useState(false);
-  const [currentHeroImage, setCurrentHeroImage] = useState(0);
-
-  // Interval for changing hero background images (slider)
-  useEffect(() => {
-    if (activeSection !== 'home' || activeLocation !== null || activePreCompraSlug !== null) return;
-    const interval = setInterval(() => {
-      setCurrentHeroImage((prev) => (prev + 1) % 3);
-    }, 5500);
-    return () => clearInterval(interval);
-  }, [activeSection, activeLocation]);
-
   // Parse path or hash route
   useEffect(() => {
     const parseInitialRoute = () => {
@@ -288,65 +219,7 @@ export default function App() {
             {/* HERO SECTION HOME */}
             <section className="relative min-h-[90svh] lg:min-h-[92svh] flex items-center justify-center bg-zinc-950 py-20 px-4 md:px-8 overflow-hidden">
               
-              {/* Dynamic Ken Burns Background Slide-show Slider */}
-              <div className="absolute inset-0 z-0">
-                {[
-                  {
-                    pc: "https://img.carplusvistorias.com.br/hero-slider-img.png",
-                    mobile: "https://img.carplusvistorias.com.br/hero-slider-img.png"
-                  },
-                  {
-                    pc: "https://img.carplusvistorias.com.br/fundo-site-carplus-cwb-pr.png",
-                    mobile: "https://img.carplusvistorias.com.br/fundo-site-carplus-cwb.png"
-                  },
-                  {
-                    pc: "https://img.carplusvistorias.com.br/hero-site-carplus-vistorias-portao-hero.png",
-                    mobile: "https://img.carplusvistorias.com.br/car-plus-hero-slider.png"
-                  }
-                ].map((slide, index) => (
-                  <div
-                    key={index}
-                    className={`absolute inset-0 transition-all duration-[1500ms] ease-[cubic-bezier(0.25,1,0.5,1)] ${
-                      currentHeroImage === index 
-                        ? 'opacity-100 scale-105 translate-x-0 rotate-0 blur-none' 
-                        : 'opacity-0 scale-115 -translate-x-full md:-translate-x-44 md:rotate-[-2deg] blur-md'
-                    }`}
-                    style={{
-                      transitionProperty: 'opacity, transform, filter'
-                    }}
-                  >
-                    {/* Mobile Background */}
-                    <div 
-                      className="absolute inset-0 block md:hidden bg-cover bg-center brightness-110 saturate-[1.1]"
-                      style={{ backgroundImage: `url("${slide.mobile}")` }}
-                    />
-                    {/* PC/Desktop Background */}
-                    <div 
-                      className="absolute inset-0 hidden md:block bg-cover bg-center brightness-110 saturate-[1.1]"
-                      style={{ backgroundImage: `url("${slide.pc}")` }}
-                    />
-                  </div>
-                ))}
-                
-                {/* Advanced Multi-layer Gradients for Premium Visual Contrast and High Readability */}
-                <div className="absolute inset-0 bg-black/25 z-[1]" />
-                <div className="absolute inset-0 bg-gradient-to-t from-zinc-950 via-black/5 to-zinc-950/40 z-[1]" />
-                <div className="absolute inset-0 bg-gradient-to-r from-zinc-950/40 via-transparent to-zinc-950/40 z-[1]" />
-              </div>
-
-              {/* Ambient premium neon glow indicators tracking active slide */}
-              <div className="absolute bottom-6 left-1/2 -translate-x-1/2 flex items-center gap-2.5 z-20">
-                {[0, 1, 2].map((idx) => (
-                  <button
-                    key={idx}
-                    onClick={() => setCurrentHeroImage(idx)}
-                    className={`h-1.5 rounded-full transition-all duration-500 ${
-                      currentHeroImage === idx ? 'w-8 bg-primary shadow-[0_0_12px_#F5A623]' : 'w-2.5 bg-white/20 hover:bg-white/40'
-                    }`}
-                    aria-label={`Ir para slide ${idx + 1}`}
-                  />
-                ))}
-              </div>
+              <div className="absolute inset-0 z-0 carplus-no-photo" aria-hidden="true" />
 
               {/* Back ambient drifting particles */}
               <div className="absolute inset-0 z-[2] opacity-30 pointer-events-none">
@@ -418,7 +291,7 @@ export default function App() {
             <section 
               className="relative bg-zinc-950 text-white py-20 px-6 border-b border-zinc-800 bg-cover bg-center overflow-hidden"
               style={{
-                backgroundImage: 'url("https://img.carplusvistorias.com.br/vistorias-carplus-carros.png")',
+                backgroundImage: 'var(--carplus-no-photo)',
               }}
             >
               {/* Overlay super leve para garantir visibilidade máxima da foto com leitura do conteúdo */}
@@ -468,11 +341,7 @@ export default function App() {
                 <div className="lg:col-span-5 slide-in-right flex items-center justify-center p-3 select-none">
                   <div className="premium-border-container premium-glow-pulse w-full max-w-[340px] md:max-w-[380px] aspect-square flex items-center justify-center">
                     <div className="premium-border-inner">
-                      <ExpandableVistoriaPhoto
-                        src="https://img.carplusvistorias.com.br/imagem-carplus-site.png"
-                        label="Veículo na avaliação da Carplus Vistorias"
-                        compactLabel="Vistoria antes da compra"
-                      />
+                      <div className="carplus-text-card"><strong>Vistoria antes da compra</strong><p>Confira documentos, histórico e o estado do veículo antes de fechar negócio.</p><a href="/blog/checklist-compra-carro-usado-curitiba/">Ler checklist de compra</a></div>
                     </div>
                   </div>
                 </div>
@@ -484,7 +353,7 @@ export default function App() {
               className="relative bg-zinc-950 text-white py-20 px-6 border-b border-zinc-900 overflow-hidden"
             >
               {/* Imagem de fundo isolada de altíssima vibrância, brilho e contraste */}
-              <div className="absolute inset-0 bg-cover bg-center bg-[url('https://img.carplusvistorias.com.br/fundo-site-carplus-cwb.png')] md:bg-[url('https://img.carplusvistorias.com.br/fundo-site-carplus-cwb-pr.png')] brightness-110 saturate-[1.1] z-0"></div>
+              <div className="absolute inset-0 bg-cover bg-center carplus-no-photo carplus-no-photo brightness-110 saturate-[1.1] z-0"></div>
               {/* Overlay super leve para garantir visibilidade máxima da foto com leitura do conteúdo */}
               <div className="absolute inset-0 bg-black/45 z-[1]"></div>
 
@@ -494,11 +363,7 @@ export default function App() {
                 <div className="lg:col-span-5 slide-in-left order-2 lg:order-1 flex items-center justify-center p-3 select-none">
                   <div className="premium-border-container premium-glow-pulse w-full max-w-[340px] md:max-w-[380px] aspect-square flex items-center justify-center">
                     <div className="premium-border-inner">
-                      <ExpandableVistoriaPhoto
-                        src="https://img.carplusvistorias.com.br/inspecao-automotiva-carplus.png"
-                        label="Avaliação automotiva da Carplus Vistorias"
-                        compactLabel="Como é feita a avaliação"
-                      />
+                      <div className="carplus-text-card"><strong>Como é feita a avaliação</strong><p>Identificação, estrutura, pintura e histórico: veja o que pode fazer parte da análise.</p><a href="/blog/o-que-e-vistoria-cautelar/">Entender a vistoria cautelar</a></div>
                     </div>
                   </div>
                 </div>
@@ -559,7 +424,7 @@ export default function App() {
             <section 
               className="relative bg-zinc-950 border-b border-zinc-800 py-20 px-6 bg-cover bg-center overflow-hidden"
               style={{
-                backgroundImage: 'url("https://img.carplusvistorias.com.br/vistorias-carplus-carros.png")',
+                backgroundImage: 'var(--carplus-no-photo)',
               }}
             >
               {/* Overlay super leve para garantir visibilidade máxima da foto com leitura do conteúdo */}
@@ -654,7 +519,7 @@ export default function App() {
               className="relative bg-zinc-950 text-white py-20 px-6 overflow-hidden"
             >
               {/* Imagem de fundo isolada de altíssima vibrância, brilho e contraste */}
-              <div className="absolute inset-0 bg-cover bg-center bg-[url('https://img.carplusvistorias.com.br/fundo-site-carplus-cwb.png')] md:bg-[url('https://img.carplusvistorias.com.br/fundo-site-carplus-cwb-pr.png')] brightness-110 saturate-[1.1] z-0"></div>
+              <div className="absolute inset-0 bg-cover bg-center carplus-no-photo carplus-no-photo brightness-110 saturate-[1.1] z-0"></div>
               {/* Overlay super leve para garantir visibilidade máxima da foto com leitura do conteúdo */}
               <div className="absolute inset-0 bg-black/45 z-[1]"></div>
 
@@ -770,7 +635,7 @@ export default function App() {
               className="relative overflow-hidden bg-zinc-950 py-16 px-6 border-b border-zinc-900"
             >
               {/* Imagem de fundo isolada de altíssima vibrância, brilho e contraste */}
-              <div className="absolute inset-0 bg-cover bg-center bg-[url('https://img.carplusvistorias.com.br/fundo-site-carplus-cwb.png')] md:bg-[url('https://img.carplusvistorias.com.br/fundo-site-carplus-cwb-pr.png')] brightness-110 saturate-[1.1] z-0"></div>
+              <div className="absolute inset-0 bg-cover bg-center carplus-no-photo carplus-no-photo brightness-110 saturate-[1.1] z-0"></div>
               {/* Overlay with linear-gradient and solid multiplier for high contrast visual pairing */}
               <div className="absolute inset-0 bg-black/45 z-[1] pointer-events-none"></div>
               <div className="absolute inset-0 bg-gradient-to-b from-black/35 via-transparent to-black/65 z-[1] pointer-events-none"></div>
@@ -930,7 +795,7 @@ export default function App() {
               className="relative overflow-hidden bg-zinc-950 py-16 px-6 border-b border-zinc-900"
             >
               {/* Imagem de fundo isolada de altíssima vibrância, brilho e contraste */}
-              <div className="absolute inset-0 bg-cover bg-center bg-[url('https://img.carplusvistorias.com.br/fundo-site-carplus-cwb.png')] md:bg-[url('https://img.carplusvistorias.com.br/fundo-site-carplus-cwb-pr.png')] brightness-110 saturate-[1.1] z-0"></div>
+              <div className="absolute inset-0 bg-cover bg-center carplus-no-photo carplus-no-photo brightness-110 saturate-[1.1] z-0"></div>
               {/* Overlay with linear-gradient and solid multiplier for high contrast visual pairing */}
               <div className="absolute inset-0 bg-black/45 z-[1] pointer-events-none"></div>
               <div className="absolute inset-0 bg-gradient-to-b from-black/35 via-transparent to-black/65 z-[1] pointer-events-none"></div>
@@ -983,12 +848,7 @@ export default function App() {
                 <div className="lg:col-span-5 slide-in-right flex items-center justify-center p-3 select-none">
                   <div className="premium-border-container premium-glow-pulse w-full max-w-[340px] md:max-w-[380px] aspect-square flex items-center justify-center">
                     <div className="premium-border-inner">
-                      <img 
-                        src="https://img.carplusvistorias.com.br/imagem-carplus-cwb.png"
-                        alt="Quem Somos - Carplus"
-                        className="w-full h-full object-contain rounded-lg transition-transform duration-500 hover:scale-[1.03]"
-                        referrerPolicy="no-referrer"
-                      />
+                      <div className="carplus-text-card"><strong>Atendimento no Portão</strong><p>Confirme o endereço, o que levar e a disponibilidade antes de sair.</p><a href="/contato.html">Ver informações de contato</a></div>
                     </div>
                   </div>
                 </div>
@@ -1063,7 +923,7 @@ export default function App() {
               className="relative overflow-hidden bg-zinc-950 py-16 px-6 border-b border-zinc-900"
             >
               {/* Imagem de fundo isolada de altíssima vibrância, brilho e contraste */}
-              <div className="absolute inset-0 bg-cover bg-center bg-[url('https://img.carplusvistorias.com.br/fundo-site-carplus-cwb.png')] md:bg-[url('https://img.carplusvistorias.com.br/fundo-site-carplus-cwb-pr.png')] brightness-110 saturate-[1.1] z-0"></div>
+              <div className="absolute inset-0 bg-cover bg-center carplus-no-photo carplus-no-photo brightness-110 saturate-[1.1] z-0"></div>
               {/* Overlay with linear-gradient and solid multiplier for high contrast visual pairing */}
               <div className="absolute inset-0 bg-black/45 z-[1] pointer-events-none"></div>
               <div className="absolute inset-0 bg-gradient-to-b from-black/35 via-transparent to-black/65 z-[1] pointer-events-none"></div>
@@ -1119,7 +979,7 @@ export default function App() {
               className="relative overflow-hidden bg-zinc-950 py-16 px-6 border-b border-zinc-900"
             >
               {/* Imagem de fundo isolada de altíssima vibrância, brilho e contraste */}
-              <div className="absolute inset-0 bg-cover bg-center bg-[url('https://img.carplusvistorias.com.br/fundo-site-carplus-cwb.png')] md:bg-[url('https://img.carplusvistorias.com.br/fundo-site-carplus-cwb-pr.png')] brightness-110 saturate-[1.1] z-0"></div>
+              <div className="absolute inset-0 bg-cover bg-center carplus-no-photo carplus-no-photo brightness-110 saturate-[1.1] z-0"></div>
               {/* Overlay with linear-gradient and solid multiplier for high contrast visual pairing */}
               <div className="absolute inset-0 bg-black/45 z-[1] pointer-events-none"></div>
               <div className="absolute inset-0 bg-gradient-to-b from-black/35 via-transparent to-black/65 z-[1] pointer-events-none"></div>
@@ -1160,7 +1020,7 @@ export default function App() {
         {/* CC-ONLY HIGHLIGHTED VIDEO SECTION (ON ALL SPA VIEWS) */}
         <section className="relative bg-zinc-950 py-16 px-6 border-t border-zinc-900 overflow-hidden">
           {/* Imagem de fundo responsiva da seção de vídeo com alta visibilidade */}
-          <div className="absolute inset-0 bg-cover bg-center bg-[url('https://img.carplusvistorias.com.br/car-plus-img.png')] md:bg-[url('https://img.carplusvistorias.com.br/vistorias-carplus-carros.png')] brightness-110 saturate-[1.1] z-0"></div>
+          <div className="absolute inset-0 bg-cover bg-center carplus-no-photo carplus-no-photo brightness-110 saturate-[1.1] z-0"></div>
           <div className="absolute inset-0 bg-black/45 z-[1]"></div>
           <div className="absolute inset-0 bg-gradient-to-br from-primary/5 via-transparent to-zinc-950 pointer-events-none z-[1]"></div>
           <div className="max-w-7xl mx-auto relative z-10">

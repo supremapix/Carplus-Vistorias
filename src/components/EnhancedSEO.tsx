@@ -17,7 +17,7 @@ export default function EnhancedSEO({
   keywords,
   canonicalUrl,
   ogType = 'website',
-  imageUrl = 'https://img.carplusvistorias.com.br/vistorias-pr.png',
+  imageUrl = 'https://www.carplusvistorias.com.br/images/carplus-identidade-og.png',
   structuredData
 }: EnhancedSEOProps) {
 

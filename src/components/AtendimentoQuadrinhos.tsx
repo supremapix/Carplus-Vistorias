@@ -32,12 +32,6 @@ const localityScenarios: Record<string, number> = {
   'mandirituba':11, 'balsa-nova':14, 'rio-branco-do-sul':13, 'itaperucu':3, 'tijucas-do-sul':2,
 };
 
-const sceneArts = [
-  'Pessoa compara a foto de um carro usado no celular com o veículo à sua frente.',
-  'Cliente e profissional conversam ao lado do carro no espaço de atendimento.',
-  'Profissional observa a lateral do carro e anota informações da avaliação.',
-  'Cliente e profissional conversam sobre um relatório ao lado do veículo.',
-];
 const slot = (s: string) => Array.from(s).reduce((n, c) => (n * 31 + c.charCodeAt(0)) >>> 0, 0);
 
 export default function AtendimentoQuadrinhos({ slug, preCompra = false }: {
@@ -69,7 +63,7 @@ export default function AtendimentoQuadrinhos({ slug, preCompra = false }: {
         <ol className="grid list-none gap-4 sm:grid-cols-2">
           {parts.map((part, index) => (
             <li key={part.title} className="overflow-hidden rounded-xl border border-zinc-700 bg-zinc-900">
-              <img className="block h-auto w-full" width="560" height="420" loading="lazy" decoding="async" src={`/images/atendimento-vistoria/quadro-${index + 1}.webp`} alt={sceneArts[index]} />
+              
               <div className="space-y-2 p-4 md:p-5">
                 <h3 className="font-display text-lg font-bold text-white">{part.title}</h3>
                 <p className="text-base leading-relaxed text-zinc-300"><strong className="text-white">{part.label}:</strong> {part.speech}</p>

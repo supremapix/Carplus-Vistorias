@@ -283,7 +283,7 @@ export default function PreCompraPage({ slug, onGoHome }: PreCompraPageProps) {
         
         {/* HERO SECTION DE ALTO IMPACTO */}
         <section className="relative py-24 md:py-32 bg-zinc-950 overflow-hidden flex items-center justify-center border-b border-zinc-900">
-          <div className="absolute inset-0 bg-cover bg-center bg-[url('https://img.carplusvistorias.com.br/vistorias-carplus-carros.png')] opacity-15 brightness-50 z-0"></div>
+          <div className="absolute inset-0 bg-cover bg-center carplus-no-photo opacity-15 brightness-50 z-0"></div>
           <div className="absolute inset-0 bg-gradient-to-t from-zinc-950 via-zinc-950/75 to-transparent z-0"></div>
           
           <div className="container mx-auto px-4 md:px-8 relative z-10 max-w-5xl text-center">

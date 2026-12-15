@@ -97,7 +97,7 @@ export default function LocationPage({ slug, onGoHome }: LocationPageProps) {
           "description": `Vistoria cautelar para clientes ${bairroGenitive}. Atendimento na base do Portão, Curitiba; consulte escopo, prazo e agendamento.`,
           "url": "https://www.carplusvistorias.com.br/",
           "telephone": "+554198874-0258",
-          "image": "https://img.carplusvistorias.com.br/vistorias-pr.png",
+          "image": "https://www.carplusvistorias.com.br/images/carplus-identidade-og.png",
           "address": {
             "@type": "PostalAddress",
             "streetAddress": "Av. Presidente Arthur da Silva Bernardes, 1323",
@@ -125,7 +125,7 @@ export default function LocationPage({ slug, onGoHome }: LocationPageProps) {
       {/* Hero Header */}
       <section className="relative pt-32 pb-24 md:py-32 bg-zinc-950 overflow-hidden border-b border-zinc-900">
         {/* Dynamic high brightness background with saturation just like the Home Hero */}
-        <div className="absolute inset-0 bg-cover bg-center brightness-110 saturate-[1.1] z-0 bg-[url('https://img.carplusvistorias.com.br/fundo-site-carplus-cwb.png')] md:bg-[url('https://img.carplusvistorias.com.br/fundo-site-carplus-cwb-pr.png')]"></div>
+        <div className="absolute inset-0 bg-cover bg-center brightness-110 saturate-[1.1] z-0 carplus-no-photo carplus-no-photo"></div>
         <div className="absolute inset-0 bg-black/30 z-[1]"></div>
         <div className="absolute inset-0 bg-gradient-to-t from-zinc-950 via-black/5 to-zinc-950/45 z-[1]"></div>
         <div className="absolute inset-0 bg-gradient-to-r from-zinc-950/40 via-transparent to-zinc-950/40 z-[1]"></div>
@@ -275,7 +275,7 @@ export default function LocationPage({ slug, onGoHome }: LocationPageProps) {
       {/* Why Cautelar section with dynamic local copy and background integration */}
       <section className="relative py-20 bg-zinc-950 border-b border-zinc-900 px-6 overflow-hidden">
         {/* Isolated background image for high vibrance and brightness */}
-        <div className="absolute inset-0 bg-cover bg-center bg-[url('https://img.carplusvistorias.com.br/vistorias-carplus-carros.png')] brightness-110 saturate-[1.1] z-0"></div>
+        <div className="absolute inset-0 bg-cover bg-center carplus-no-photo brightness-110 saturate-[1.1] z-0"></div>
         <div className="absolute inset-0 bg-black/45 z-[1]"></div>
         <div className="absolute inset-0 bg-gradient-to-t from-zinc-950 via-transparent to-zinc-950/30 z-[1]"></div>
         
@@ -348,12 +348,7 @@ export default function LocationPage({ slug, onGoHome }: LocationPageProps) {
           <div className="lg:col-span-5 flex items-center justify-center p-3 select-none">
             <div className="premium-border-container premium-glow-pulse w-full max-w-[340px] md:max-w-[380px] aspect-square flex items-center justify-center">
               <div className="premium-border-inner">
-                <img 
-                  src="https://img.carplusvistorias.com.br/imagem-carplus-site.png" 
-                  alt="Análise técnica veicular" 
-                  className="w-full h-full object-contain rounded-lg"
-                  referrerPolicy="no-referrer"
-                />
+                <div className="carplus-text-card"><strong>Vistoria antes da compra</strong><p>Confira documentos, histórico e o estado do veículo antes de fechar negócio.</p><a href="/blog/checklist-compra-carro-usado-curitiba/">Ler checklist de compra</a></div>
               </div>
             </div>
           </div>
@@ -396,7 +391,7 @@ export default function LocationPage({ slug, onGoHome }: LocationPageProps) {
       {/* Location interactive widget */}
       <section className="relative py-16 bg-zinc-950 px-6 border-b border-zinc-900 overflow-hidden">
         {/* Isolated high dynamic background with exact same feel as the home page banner */}
-        <div className="absolute inset-0 bg-cover bg-center bg-[url('https://img.carplusvistorias.com.br/fundo-site-carplus-cwb.png')] md:bg-[url('https://img.carplusvistorias.com.br/fundo-site-carplus-cwb-pr.png')] brightness-110 saturate-[1.1] z-0"></div>
+        <div className="absolute inset-0 bg-cover bg-center carplus-no-photo carplus-no-photo brightness-110 saturate-[1.1] z-0"></div>
         <div className="absolute inset-0 bg-black/45 z-[1] pointer-events-none"></div>
         <div className="absolute inset-0 bg-gradient-to-t from-zinc-950 via-transparent to-zinc-950/30 z-[1] pointer-events-none"></div>
         
@@ -439,7 +434,7 @@ export default function LocationPage({ slug, onGoHome }: LocationPageProps) {
       {/* YouTube Video Section */}
       <section className="relative overflow-hidden bg-zinc-950 py-16 px-6 border-b border-zinc-900">
         {/* Imagem de fundo responsiva da seção de vídeo com alta visibilidade */}
-        <div className="absolute inset-0 bg-cover bg-center bg-[url('https://img.carplusvistorias.com.br/car-plus-img.png')] md:bg-[url('https://img.carplusvistorias.com.br/vistorias-carplus-carros.png')] brightness-110 saturate-[1.1] z-0"></div>
+        <div className="absolute inset-0 bg-cover bg-center carplus-no-photo carplus-no-photo brightness-110 saturate-[1.1] z-0"></div>
         <div className="absolute inset-0 bg-black/45 z-[1]"></div>
         <div className="absolute inset-0 bg-gradient-to-br from-primary/5 via-transparent to-zinc-950 pointer-events-none z-[1]"></div>
         <div className="max-w-4xl mx-auto relative z-10 text-center space-y-8">
