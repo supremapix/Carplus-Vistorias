@@ -55,14 +55,14 @@ export default function AtendimentoQuadrinhos({ slug, preCompra = false }: {
   return (
     <section id="atendimento-em-quadrinhos" aria-labelledby="carplus-hq-title" className="scroll-mt-24 border-b border-zinc-800 bg-zinc-950 px-4 py-12 md:px-8 md:py-16">
       <div className="mx-auto max-w-5xl space-y-5">
-        <p className="font-bold uppercase tracking-wide text-primary">Guia ilustrado · {locality}</p>
-        <h2 id="carplus-hq-title" className="font-display text-2xl font-bold text-white md:text-3xl">{preCompra ? 'A avaliação pré-compra em quadrinhos' : 'Do agendamento ao laudo, em quadrinhos'}</h2>
+        <p className="font-bold uppercase tracking-wide text-primary">Passo a passo · {locality}</p>
+        <h2 id="carplus-hq-title" className="font-display text-2xl font-bold text-white md:text-3xl">{preCompra ? 'A avaliação pré-compra em quatro etapas' : 'Do agendamento ao laudo: quatro etapas'}</h2>
         <p className="text-base leading-relaxed text-zinc-300 md:text-lg">{cityIntro} Veja um exemplo de como começar, preparar a apresentação do carro e usar as informações da avaliação.</p>
-        <p className="text-sm text-zinc-400">Caso fictício · Ilustrações geradas por IA. Não retratam clientes nem instalações da Carplus.</p>
+        <p className="text-sm text-zinc-400">Exemplo fictício para explicar as etapas do atendimento.</p>
         <p className="font-semibold text-white">Neste exemplo: {scenario.theme}</p>
         <ol className="grid list-none gap-4 sm:grid-cols-2">
-          {parts.map((part, index) => (
-            <li key={part.title} className="overflow-hidden rounded-xl border border-zinc-700 bg-zinc-900">
+          {parts.map((part) => (
+            <li data-carplus-step="" key={part.title} className="overflow-hidden rounded-xl border border-zinc-700 bg-zinc-900">
               
               <div className="space-y-2 p-4 md:p-5">
                 <h3 className="font-display text-lg font-bold text-white">{part.title}</h3>

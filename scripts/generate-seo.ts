@@ -211,12 +211,12 @@ function insertQuadrinhos(html: string, slug: string, preCompra = false) {
   const entry = '<section id="perguntas"';
   if (!html.includes(entry)) throw new Error('Ponto de inserção não encontrado: ' + slug);
   const hq = renderToStaticMarkup(createElement(AtendimentoQuadrinhos, { slug, preCompra }));
-  if (!hq.includes('id="atendimento-em-quadrinhos"') || (hq.match(/<img\b/g) || []).length !== 4) {
+  if (!hq.includes('id="atendimento-em-quadrinhos"') || (hq.match(/<li\b[^>]*data-carplus-step/g) || []).length !== 4) {
     throw new Error('Quadrinhos incompletos: ' + slug);
   }
   const navEnd = 'href="#agendamento">Como agendar</a>';
-  const jump = '<a class="text-primary underline underline-offset-4" href="#atendimento-em-quadrinhos">Guia em quadrinhos</a>';
-  const clean = html.replace(hqBlock, '');
+  const jump = '<a class="text-primary underline underline-offset-4" href="#atendimento-em-quadrinhos">Guia em quatro etapas</a>';
+  const clean = html.replace(hqBlock, '').replace(/(href="#atendimento-em-quadrinhos">)Guia em quadrinhos(<\/a>)/g, '$1Guia em quatro etapas$2');
   return (clean.includes(jump) ? clean : clean.replace(navEnd, navEnd + jump)).replace(entry, () => '<!-- carplus-hq-start -->' + hq + '<!-- carplus-hq-end -->\n' + entry);
 }
 const template = read('_template-bairro.html');
