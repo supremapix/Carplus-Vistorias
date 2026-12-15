@@ -75,3 +75,12 @@ main [id]{scroll-margin-top:7rem}
 }
 @media(max-width:520px){.cv-guide-inner{width:calc(100% - 24px)}.cv-media-grid{grid-template-columns:minmax(0,1fr)}.cv-photo{max-width:340px}.cv-index{min-width:1.8rem;min-height:1.8rem}}
 @media(prefers-reduced-motion:reduce){[data-carplus-checklist] *{scroll-behavior:auto!important;animation-duration:0s!important}}
+[data-carplus-checklist] #main-header>div:nth-child(2)>div:has(.premium-btn-green){display:none}
+[data-carplus-checklist] #main-header details>summary>span:nth-child(n+3){display:none}
+[data-carplus-checklist] #main-header details[open]>summary>span:nth-child(-n+2){display:none}
+[data-carplus-checklist] #main-header details[open]>summary>span:nth-child(n+3){display:inline}
+[data-carplus-checklist] #main-header img{width:auto;max-width:min(53vw,164px)}
+@media(min-width:920px){
+ [data-carplus-checklist] #main-header>div:nth-child(2)>div:has(.premium-btn-green){display:block}
+ [data-carplus-checklist] #main-header>div:nth-child(2)>div:has(.premium-btn-green)>span{display:none}
+}

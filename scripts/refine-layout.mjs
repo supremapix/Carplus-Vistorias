@@ -46,7 +46,7 @@ export function refineLayout(root) {
    const html=fs.readFileSync(f,'utf8');
    if(!/<\/head>/i.test(html)||!/<main\b/i.test(html)||!/site-chrome\.css/.test(html)||/name=["']robots["'][^>]*noindex/i.test(html))continue;
    let next=path.relative(root,f).split(path.sep).join('/')===route?prepareChecklist(html):html;
-   if(!next.includes('/carplus-layout.css'))next=next.replace(/<\/head>/i,'<link rel="stylesheet" href="/carplus-layout.css?v=20261215"></head>');
+   if(!next.includes('/carplus-layout.css'))next=next.replace(/<\/head>/i,'<link rel="stylesheet" href="/carplus-layout.css?v=20261215b"></head>');
    if(next!==html){fs.writeFileSync(f,next);n++;}
   }
  }
