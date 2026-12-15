@@ -6,6 +6,7 @@
 import React, { useState, useEffect } from 'react';
 import { Zap, MapPin, Map, Star } from 'lucide-react';
 import Header from './components/Header';
+import HeroBackground from './components/HeroBackground';
 import Footer from './components/Footer';
 import ReviewInvitation from './components/ReviewInvitation';
 import Logo from './components/Logo';
@@ -219,7 +220,7 @@ export default function App() {
             {/* HERO SECTION HOME */}
             <section className="cv-home-hero relative min-h-[90svh] lg:min-h-[92svh] flex items-center justify-center bg-zinc-950 py-20 px-4 md:px-8 overflow-hidden">
               
-              <div className="absolute inset-0 z-0 carplus-no-photo" aria-hidden="true" />
+              <HeroBackground />
 
               {/* Back ambient drifting particles */}
               <div className="absolute inset-0 z-[2] opacity-30 pointer-events-none">
