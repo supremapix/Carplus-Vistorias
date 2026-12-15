@@ -342,3 +342,13 @@ p {
 }
 
 :root{--carplus-no-photo:radial-gradient(ellipse at 80% 15%,#4c3417 0%,transparent 42%),linear-gradient(135deg,#0b0b0e,#19191d 62%,#141113)}.carplus-no-photo{background-image:var(--carplus-no-photo)}.carplus-text-card{height:100%;width:100%;padding:clamp(18px,4vw,36px);display:grid;align-content:center;gap:14px;text-align:left;color:#f4f4f5;background:var(--carplus-no-photo);border-radius:12px}.carplus-text-card strong{font-size:clamp(1.25rem,2.5vw,1.8rem);color:#ffc466;line-height:1.15}.carplus-text-card p{margin:0;color:#f4f4f5}.carplus-text-card a{color:#ffd18f;text-decoration:underline;text-underline-offset:3px;font-weight:700;display:inline-flex;align-items:center;min-height:44px;justify-self:start}.carplus-text-card a:focus-visible{outline:2px solid #ffc466;outline-offset:4px}
+
+/* Carplus: calmer hierarchy and less chrome above the fold on phones. */
+.cv-home-hero .carplus-no-photo{background:radial-gradient(ellipse at 83% 15%,#35271b 0,transparent 48%),linear-gradient(155deg,#101217 12%,#1a1d25 90%)}
+.cv-home-hero .hero-title{text-wrap:balance;overflow-wrap:break-word;line-height:1.04}
+@media(max-width:640px){
+ .cv-home-hero{min-height:min(650px,79svh);padding-top:3.2rem;padding-bottom:3.2rem}
+ .cv-home-hero>div.max-w-5xl{padding-inline:.25rem}
+ .cv-home-hero .hero-title{font-size:clamp(1.88rem,8.7vw,3.25rem)}
+ .cv-home-hero .premium-btn-green,.cv-home-hero .premium-btn-gold{animation:none}
+}
