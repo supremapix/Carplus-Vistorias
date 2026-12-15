@@ -48,7 +48,7 @@ export function refineLayout(root) {
    if(!/<\/head>/i.test(html)||!/<main\b/i.test(html)||!/site-chrome\.css/.test(html)||/name=["']robots["'][^>]*noindex/i.test(html))continue;
    let next=path.relative(root,f).split(path.sep).join('/')===route?prepareChecklist(html):html;
    next = next.replace(/<img\b[^>]*src=["']https:\/\/img\.carplusvistorias\.com\.br\/carplus-vistorias-portao-logo\.png["'][^>]*>/gi,()=>brandMark);
-   if(!next.includes('/carplus-layout.css'))next=next.replace(/<\/head>/i,'<link rel="stylesheet" href="/carplus-layout.css?v=20261215c"></head>');
+   if(!next.includes('/carplus-layout.css'))next=next.replace(/<\/head>/i,'<link rel="stylesheet" href="/carplus-layout.css?v=20261215d"></head>');
    if(next!==html){fs.writeFileSync(f,next);n++;}
   }
  }

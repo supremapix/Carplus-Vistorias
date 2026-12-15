@@ -352,3 +352,15 @@ p {
  .cv-home-hero .hero-title{font-size:clamp(1.88rem,8.7vw,3.25rem)}
  .cv-home-hero .premium-btn-green,.cv-home-hero .premium-btn-gold{animation:none}
 }
+
+/* Fundos originais: decorativos, com contraste para o texto. */
+.cv-home-hero .carplus-no-photo,.footer-responsive-bg{
+ background-image:linear-gradient(90deg,rgba(9,10,13,.92),rgba(9,10,13,.66) 55%,rgba(9,10,13,.34)),url("/images/carplus-fundo-desktop.webp");
+ background-size:cover;background-position:center
+}
+@media(max-width:767px){
+ .cv-home-hero .carplus-no-photo,.footer-responsive-bg{
+  background-image:linear-gradient(180deg,rgba(9,10,13,.66),rgba(9,10,13,.72) 65%,rgba(9,10,13,.57)),url("/images/carplus-fundo-mobile.webp");
+  background-position:center 57%
+ }
+}

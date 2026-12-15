@@ -88,3 +88,15 @@ main [id]{scroll-margin-top:7rem}
 .cv-static-brand strong{color:#fac26d}
 .cv-static-brand small{display:block;margin-top:4px;letter-spacing:.19em;font:700 .57rem/1 system-ui,sans-serif;letter-spacing:.17em}
 #main-header .cv-static-brand img,footer .cv-static-brand img,[data-carplus-checklist] #main-header .cv-static-brand img{display:block;width:42px;height:42px;object-fit:contain;flex:0 0 42px}
+
+/* Fundo decorativo da própria marca; a foto editorial segue no passo 4. */
+.cv-intro{
+ background-image:linear-gradient(90deg,rgba(12,14,19,.96),rgba(12,14,19,.84) 58%,rgba(12,14,19,.35)),url("/images/carplus-fundo-desktop.webp");
+ background-size:cover;background-position:center,right center
+}
+@media(max-width:640px){
+ .cv-intro{
+  background-image:linear-gradient(150deg,rgba(12,14,19,.94),rgba(12,14,19,.78) 70%,rgba(12,14,19,.6)),url("/images/carplus-fundo-mobile.webp");
+  background-position:center,center 62%
+ }
+}
