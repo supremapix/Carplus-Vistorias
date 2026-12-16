@@ -335,6 +335,9 @@ export default function App() {
                     >
                       Guia de vistoria cautelar em Curitiba
                     </a>
+                    <a href="/vistoria-cautelar-portao" className="mt-3 inline-flex min-h-11 items-center rounded-lg border border-zinc-700 px-4 py-2 text-sm font-bold text-zinc-950 underline underline-offset-4 hover:bg-zinc-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-zinc-950 sm:ml-3 sm:mt-0">
+                      Agendar vistoria no Portão
+                    </a>
                   </div>
                 </div>
 
