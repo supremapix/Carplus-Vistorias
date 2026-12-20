@@ -19,7 +19,7 @@
     <title>Vistoria Cautelar em Curitiba | Carplus Vistorias – Portão</title>
     
     <!-- SEO Meta Tags -->
-    <meta name="description" content="Carplus Vistorias: perícia automotiva e vistoria cautelar em Curitiba/PR. Consulte escopo e agendamento na base do Portão. Portão, Curitiba. (41) 98874-0258. Agende pelo WhatsApp." />
+    <meta name="description" content="Vistoria cautelar em Curitiba na Carplus Vistorias, no Portão: chassi, motor, estrutura, pintura e histórico de leilão, sinistro e roubo antes de comprar o usado. Agende: (41) 98874-0258." />
     <meta name="keywords" content="vistorias, vistoria cautelar curitiba, perícia automotiva curitiba, inspeção veicular curitiba, laudo cautelar curitiba, vistoria de carro curitiba, carplus vistorias" />
     <meta name="robots" content="index, follow, max-image-preview:large" />
     <link rel="canonical" href="https://www.carplusvistorias.com.br/" />
@@ -63,11 +63,11 @@
   "@graph": [
     {
       "@type": "AutomotiveBusiness",
-      "@id": "https://carplusvistorias.com.br/#organization",
+      "@id": "https://www.carplusvistorias.com.br/#organization",
       "name": "Carplus Vistorias",
       "alternateName": "Carplus Vistorias Curitiba",
       "description": "Vistoria cautelar com atendimento na base do Portão, em Curitiba. Consulte escopo, orçamento e agendamento.",
-      "url": "https://carplusvistorias.com.br",
+      "url": "https://www.carplusvistorias.com.br/",
       "telephone": "+55-41-98874-0258",
       "email": "laudo@carplusvistorias.com.br",
       "logo": {
@@ -119,13 +119,29 @@
           "name": "Piraquara"
         }
       ],
+      "geo": {
+        "@type": "GeoCoordinates",
+        "latitude": -25.4636458,
+        "longitude": -49.300298
+      },
+      "sameAs": ["https://www.instagram.com/carpluscwb/"],
       "hasMap": "https://www.google.com/maps/dir/?api=1&destination=Av.+Presidente+Arthur+da+Silva+Bernardes,+1323,+Port%C3%A3o,+Curitiba,+PR"
     },
     {
+      "@type": "WebSite",
+      "@id": "https://www.carplusvistorias.com.br/#website",
+      "url": "https://www.carplusvistorias.com.br/",
+      "name": "Carplus Vistorias",
+      "inLanguage": "pt-BR",
+      "publisher": { "@id": "https://www.carplusvistorias.com.br/#organization" }
+    },
+    {
       "@type": "Service",
-      "name": "Vistoria Cautelar",
+      "name": "Vistoria cautelar em Curitiba",
+      "serviceType": "Vistoria cautelar veicular",
+      "areaServed": { "@type": "City", "name": "Curitiba" },
       "provider": {
-        "@id": "https://carplusvistorias.com.br/#organization"
+        "@id": "https://www.carplusvistorias.com.br/#organization"
       },
       "description": "Avaliação de identificação, estrutura, pintura e histórico disponível, conforme o escopo contratado. Não garante ausência de defeitos futuros."
     }

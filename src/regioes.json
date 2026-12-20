@@ -1,0 +1,80 @@
+{
+  "fonte": "Administrações Regionais da Prefeitura de Curitiba (lista oficial publicada em 13/01/2017)",
+  "regionais": [
+    {
+      "slug": "matriz",
+      "nome": "Matriz",
+      "resumo": "a região central de Curitiba, com Centro, Centro Cívico, Batel, Bigorrilho, Rebouças, Juvevê, Cabral e Prado Velho",
+      "bairros": ["ahu", "alto-da-rua-xv", "alto-da-gloria", "batel", "bigorrilho", "bom-retiro", "cabral", "centro", "centro-civico", "cristo-rei", "hugo-lange", "jardim-botanico", "jardim-social", "juveve", "merces", "prado-velho", "reboucas", "sao-francisco"]
+    },
+    {
+      "slug": "portao",
+      "nome": "Portão",
+      "resumo": "a regional onde fica a base da Carplus Vistorias, com Portão, Água Verde, Vila Izabel, Seminário, Santa Quitéria, Guaíra, Parolin e Fazendinha",
+      "bairros": ["agua-verde", "fazendinha", "guaira", "parolin", "portao", "santa-quiteria", "seminario", "vila-izabel"]
+    },
+    {
+      "slug": "boqueirao",
+      "nome": "Boqueirão",
+      "resumo": "a região sudeste de Curitiba, com Boqueirão, Alto Boqueirão, Hauer e Xaxim",
+      "bairros": ["alto-boqueirado", "boqueirao", "hauer", "xaxim"]
+    },
+    {
+      "slug": "boa-vista",
+      "nome": "Boa Vista",
+      "resumo": "a região norte de Curitiba, do Bacacheri e do Boa Vista ao Santa Cândida, Pilarzinho, Abranches e Bairro Alto",
+      "bairros": ["abranches", "atuba", "bacacheri", "bairro-alto", "barreirinha", "boa-vista", "cachoeira", "pilarzinho", "santa-candida", "sao-lourenco", "taboao", "taruma", "tingui"]
+    },
+    {
+      "slug": "cajuru",
+      "nome": "Cajuru",
+      "resumo": "a região leste de Curitiba, com Cajuru, Capão da Imbuia, Guabirotuba, Jardim das Américas e Uberaba",
+      "bairros": ["cajuru", "capao-da-imbuia", "guabirotuba", "jardim-das-americas", "uberaba"]
+    },
+    {
+      "slug": "cic",
+      "nome": "CIC",
+      "resumo": "a Cidade Industrial de Curitiba e os bairros Augusta, Riviera e São Miguel",
+      "bairros": ["augusta", "cic", "riviera", "sao-miguel"]
+    },
+    {
+      "slug": "pinheirinho",
+      "nome": "Pinheirinho",
+      "resumo": "a região sul de Curitiba, com Pinheirinho, Capão Raso, Novo Mundo, Fanny e Lindóia",
+      "bairros": ["capao-raso", "fanny", "lindoia", "novo-mundo", "pinheirinho"]
+    },
+    {
+      "slug": "santa-felicidade",
+      "nome": "Santa Felicidade",
+      "resumo": "a região oeste de Curitiba, de Santa Felicidade e Campo Comprido ao Mossunguê, Campina do Siqueira, Orleans e São Braz",
+      "bairros": ["butiatuvinha", "campina-do-siqueira", "campo-comprido", "cascatinha", "lamenha-pequena", "mossungue", "orleans", "santa-felicidade", "santo-inacio", "sao-braz", "sao-joao", "vista-alegre"]
+    },
+    {
+      "slug": "bairro-novo",
+      "nome": "Bairro Novo",
+      "resumo": "o extremo sul de Curitiba, com Sítio Cercado, Ganchinho e Umbará",
+      "bairros": ["ganchinho", "sitio-cercado", "umbara"]
+    },
+    {
+      "slug": "tatuquara",
+      "nome": "Tatuquara",
+      "resumo": "o extremo sudoeste de Curitiba, com Tatuquara, Campo de Santana e Caximba",
+      "bairros": ["campo-de-santana", "caximba", "tatuquara"]
+    }
+  ],
+  "localidades": {
+    "vila-oficinas": "cajuru",
+    "vila-torres": "reboucas",
+    "vila-das-torres": "reboucas",
+    "vila-sao-pedro": "xaxim",
+    "jardim-da-ordem": "tatuquara",
+    "vila-parolin": "parolin",
+    "vila-guaira": "guaira",
+    "cic-central": "cic",
+    "neoville": "cic",
+    "pinheirinho-velho": "pinheirinho",
+    "capao-raso-velho": "capao-raso",
+    "sitio-cercado-velho": "sitio-cercado"
+  },
+  "rmc": ["sao-jose-dos-pinhais", "pinhais", "colombo", "araucaria", "almirante-tamandare", "campo-largo", "campo-magro", "fazenda-rio-grande", "quatro-barras", "campina-grande-do-sul", "mandirituba", "balsa-nova", "rio-branco-do-sul", "itaperucu", "tijucas-do-sul"]
+}

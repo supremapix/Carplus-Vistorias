@@ -19,6 +19,8 @@ import LocationPage from './components/LocationPage';
 import PreCompraPage from './components/PreCompraPage';
 import { AppSection } from './types';
 import { SERVICES_HOME, ADVANTAGES_HOME, DETAILED_SERVICES } from './data';
+import regioes from './regioes.json';
+import { cautelarLocalities } from './components/atendimento-localidades';
 
 export default function App() {
   const [activeSection, setActiveSection] = useState<AppSection>('home');
@@ -514,6 +516,52 @@ export default function App() {
                       </p>
                     </div>
                   ))}
+                </div>
+              </div>
+            </section>
+
+            {/* SEÇÃO: Vistoria cautelar por região (hubs regionais, links rastreáveis) */}
+            <section id="regioes" className="bg-zinc-950 text-white py-20 px-6 border-b border-zinc-800">
+              <div className="max-w-7xl mx-auto">
+                <div className="max-w-3xl mb-10">
+                  <span className="section-label text-primary font-mono select-none block mb-3">ONDE ATENDEMOS</span>
+                  <h2 className="font-display font-black text-2xl sm:text-3xl md:text-4xl uppercase tracking-tight mb-4">
+                    <span className="text-white block">Vistoria cautelar em Curitiba</span>
+                    <span className="text-primary block mt-1">por região e bairro</span>
+                  </h2>
+                  <p className="text-zinc-200 text-base leading-relaxed">
+                    A vistoria cautelar é feita na base do Portão, na Av. Presidente Arthur da Silva Bernardes, 1323. Escolha a regional do bairro onde o carro está para ver as orientações de agendamento, ou leia o <a href="/vistoria-cautelar-curitiba" className="text-primary underline underline-offset-4">guia de vistoria cautelar em Curitiba</a>.
+                  </p>
+                </div>
+                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+                  {regioes.regionais.map((r) => (
+                    <div key={r.slug} className="rounded-xl border border-zinc-700 bg-zinc-900 p-5">
+                      <h3 className="font-display font-bold text-lg mb-2">
+                        <a href={`/vistoria-cautelar-regional-${r.slug}`} className="text-white hover:text-primary underline-offset-4 hover:underline">Regional {r.nome}</a>
+                      </h3>
+                      <p className="text-sm text-zinc-300 leading-relaxed">
+                        {r.bairros.filter((b) => cautelarLocalities[b]).map((b, i) => (
+                          <React.Fragment key={b}>
+                            {i > 0 && ' · '}
+                            <a href={`/vistoria-cautelar-${b}`} className="hover:text-primary hover:underline underline-offset-4">{cautelarLocalities[b]}</a>
+                          </React.Fragment>
+                        ))}
+                      </p>
+                    </div>
+                  ))}
+                  <div className="rounded-xl border border-zinc-700 bg-zinc-900 p-5">
+                    <h3 className="font-display font-bold text-lg mb-2">
+                      <a href="/vistoria-cautelar-regiao-metropolitana" className="text-white hover:text-primary underline-offset-4 hover:underline">Região Metropolitana</a>
+                    </h3>
+                    <p className="text-sm text-zinc-300 leading-relaxed">
+                      {regioes.rmc.filter((c) => cautelarLocalities[c]).map((c, i) => (
+                        <React.Fragment key={c}>
+                          {i > 0 && ' · '}
+                          <a href={`/vistoria-cautelar-${c}`} className="hover:text-primary hover:underline underline-offset-4">{cautelarLocalities[c]}</a>
+                        </React.Fragment>
+                      ))}
+                    </p>
+                  </div>
                 </div>
               </div>
             </section>

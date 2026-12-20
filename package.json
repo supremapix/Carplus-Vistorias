@@ -5,7 +5,7 @@
   "type": "module",
   "scripts": {
     "dev": "vite --port=3000 --host=0.0.0.0",
-    "build": "tsx scripts/generate-seo.ts && node scripts/add-review-invitation.mjs && node scripts/align-photos.mjs && node scripts/refine-layout.mjs && vite build",
+    "build": "tsx scripts/generate-seo.ts && node scripts/seo-hubs.mjs && node scripts/add-review-invitation.mjs && node scripts/align-photos.mjs && node scripts/refine-layout.mjs && vite build && tsx scripts/prerender-home.tsx",
     "preview": "vite preview",
     "clean": "rm -rf dist server.js",
     "lint": "tsc --noEmit"
